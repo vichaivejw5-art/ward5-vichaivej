@@ -1,0 +1,27 @@
+{
+  "name": "ตารางเวร Ward 5 — วิชัยเวชอินเตอร์เนชั่นแนล สมุทรสาคร",
+  "short_name": "เวร Ward 5",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6e8f5",
+  "theme_color": "#2e3192",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

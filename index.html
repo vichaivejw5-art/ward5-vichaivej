@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตารางเวร Ward 5 — วิชัยเวชอินเตอร์เนชั่นแนล สมุทรสาคร</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e3192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เวร Ward 5">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/industry-44e80b6f-feb8-4b19-83a4-2f44f5fa8802/styles.css">
+<script src="_ds/industry-44e80b6f-feb8-4b19-83a4-2f44f5fa8802/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans+Thai+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  /* โทนสีโรงพยาบาลวิชัยเวช — เขียวเทอร์คอยซ์ */
+  --brand-deep:#23266f;
+  --brand-mid:#2e3192;
+  --brand-red:#ed1c24;
+  --color-bg:#e6e8f5;
+  --color-surface:#d9dcf0;
+  --font-heading:"Barlow Condensed","IBM Plex Sans Thai Condensed",system-ui,sans-serif;
+  --font-body:"Barlow","IBM Plex Sans Thai",system-ui,sans-serif;
+  /* shift palette — same muted chroma family as the system accent */
+  --shift-d-bg:#fef3c7;   --shift-d-bd:#fcd34d;   --shift-d-ink:#78350f;   --shift-d-solid:#d97706;
+  --shift-n-bg:#e0e7ff;   --shift-n-bd:#a5b4fc;   --shift-n-ink:#312e81;   --shift-n-solid:#4f46e5;
+  --shift-off-bg:#d1fae5; --shift-off-bd:#6ee7b7; --shift-off-ink:#064e3b;
+  --shift-va-bg:#cffafe;  --shift-va-bd:#67e8f9;  --shift-va-ink:#164e63;
+  --shift-req-bg:#ffe4e6; --shift-req-bd:#fb7185;  --shift-req-ink:#881337;
+  --alert:#e11d48;        --alert-bg:#fff1f2;   --alert-ink:#9f1239;
+  --ok:#059669;           --brand:var(--brand-mid);
+}
+html,body{margin:0;background:#e6e8f5;color:var(--color-text);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent-700);text-decoration:none}
+a:hover{color:var(--color-accent-900);text-decoration:underline}
+*{box-sizing:border-box}
+::selection{background:var(--color-accent-200)}
+@keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.printmonth{display:none}
+@media (max-width:760px){
+  [data-m="hdr"]{padding:10px 12px !important;gap:10px !important}
+  [data-m="hdr-l"]{flex:1 1 100% !important;gap:10px !important}
+  [data-m="logo"]{height:28px !important}
+  [data-m="kicker"]{font-size:13px !important}
+  [data-m="h1"]{font-size:19px !important}
+  [data-m="hdr-r"]{flex-wrap:wrap !important;width:100%;justify-content:flex-start !important;margin-left:0 !important}
+  [data-m="user"]{flex:1 1 100%}
+  [data-m="usersel"]{min-width:0 !important;width:100% !important;height:44px;font-size:15px !important}
+  [data-m="nav"]{padding:0 10px !important;gap:0 !important}
+  [data-m="tabs"]{flex-wrap:nowrap !important;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch}
+  [data-m="tabs"] button{white-space:nowrap;flex:none}
+  [data-m="tools"]{flex-wrap:wrap !important;width:100%}
+  [data-m="tools"] .btn,[data-m="tools"] input,[data-m="tools"] > button{min-height:40px}
+  [data-m="main"]{padding:12px 10px !important}
+  [data-m="brushcol"]{min-width:0 !important;flex:1 1 100% !important}
+  [data-m="brushcol"] button{min-height:40px}
+  [data-m="name"]{width:128px !important;min-width:128px !important;padding-left:8px !important;padding-right:6px !important}
+  .dialog-backdrop{padding:8px !important;align-items:flex-end !important}
+  .dialog{max-height:92vh;overflow-y:auto;padding:16px !important}
+  .dialog select,.dialog input{font-size:16px !important;min-height:42px}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .noprint{display:none !important}
+  html,body{background:#fff !important}
+  /* let the month grid out of its scroll box and shrink it onto one sheet */
+  #rosterScroll{overflow:visible !important}
+  #rosterSheet{min-width:0 !important;transform-origin:top left}
+  #rosterSheet [style*="sticky"]{position:static !important}
+  .blueprint{break-inside:avoid;box-shadow:none !important}
+  main{padding:0 !important;max-width:none !important}
+  header{background:#fff !important;color:#000 !important;border-bottom:1px solid #000}
+  header h1,header span,header div{color:#000 !important}
+  .printmonth{display:inline !important}
+}
+/* DS controls sitting on the dark brand header need an on-dark skin
+   (descendant/checked selectors can't be expressed inline) */
+[data-on-dark] .btn-secondary{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
+[data-on-dark] .btn-secondary:hover{background:rgba(255,255,255,.22);border-color:#fff}
+[data-on-dark] .input{background:#fff;color:var(--color-text);border-color:rgba(255,255,255,.55)}
+[data-on-dark] .seg{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.10);width:max-content;flex-wrap:nowrap}
+[data-on-dark] .seg-opt span{color:#fff;white-space:nowrap}
+[data-on-dark] .seg-opt input:checked + span{background:var(--brand-deep);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#2e3192"></rect>
+    <rect x="30" y="30" width="40" height="40" fill="#ffffff"></rect>
+    <rect x="30" y="30" width="40" height="9" fill="#ed1c24"></rect>
+    <rect x="35" y="45" width="9" height="7" fill="#fcd34d"></rect>
+    <rect x="46" y="45" width="9" height="7" fill="#a5b4fc"></rect>
+    <rect x="57" y="45" width="8" height="7" fill="#6ee7b7"></rect>
+    <rect x="35" y="55" width="9" height="7" fill="#a5b4fc"></rect>
+    <rect x="46" y="55" width="9" height="7" fill="#6ee7b7"></rect>
+    <rect x="57" y="55" width="8" height="7" fill="#fcd34d"></rect>
+  </svg>
+</template>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;font-size:14px">
+
+  <div style="height:4px;display:flex">
+    <span style="flex:3;background:var(--brand-deep)"></span>
+    <span style="flex:1;background:var(--brand-red)"></span>
+    <span style="flex:2;background:var(--shift-d-solid)"></span>
+    <span style="flex:2;background:var(--shift-n-solid)"></span>
+    <span style="flex:1;background:var(--brand)"></span>
+    <span style="flex:1;background:var(--ok)"></span>
+    <span style="flex:1;background:var(--alert)"></span>
+  </div>
+  <header data-on-dark style="background:linear-gradient(180deg, var(--brand-deep) 0%, var(--brand-mid) 100%);color:#ffffff;position:relative">
+    <div data-m="hdr" style="max-width:1560px;margin:0 auto;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 14px">
+      <div data-m="hdr-l" style="display:flex;align-items:center;gap:12px;flex:1 1 440px;min-width:0">
+        <div style="background:#ffffff;padding:7px 10px;flex:none;display:flex;align-items:center">
+          <img src="assets/vichaivej-logo.png" alt="โรงพยาบาลวิชัยเวชอินเตอร์เนชั่นแนล สมุทรสาคร" data-m="logo" style="height:38px;width:auto;display:block">
+        </div>
+        <div>
+          <div data-m="kicker" style="font-family:var(--font-heading);font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff">Ward Roster · ระบบขอเวร</div>
+          <h1 data-m="h1" style="margin:2px 0 0;font-size:24px;line-height:1.15;letter-spacing:-.01em;text-wrap:pretty">ตารางปฏิบัติงานพยาบาล {{ ward }}<span class="printmonth"> · ประจำเดือน{{ monthLabel }}</span></h1>
+          <div style="margin-top:3px;font-size:12.5px;color:#ffffff;display:flex;flex-wrap:wrap;gap:3px 10px">
+            <span style="white-space:nowrap">{{ hospital }}</span>
+            <span style="white-space:nowrap">เวร 12 ชั่วโมง</span>
+            <span style="white-space:nowrap">กำลังคนขั้นต่ำ เช้า {{ minPerShift }} / ดึก {{ minPerShift }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="noprint" data-m="hdr-r" style="display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-end;gap:10px;margin-left:auto;flex:0 1 auto">
+        <label data-m="user" style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ffffff">ผู้ใช้งาน</span>
+          <select data-m="usersel" class="input" value="{{ currentNurseId }}" onChange="{{ onUserChange }}" style="width:auto;min-width:240px;font-size:13px">
+            <sc-for list="{{ nurseOptions }}" as="n" hint-placeholder-count="5">
+              <option value="{{ n.id }}">{{ n.name }}</option>
+            </sc-for>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ffffff">สิทธิ์การใช้งาน</span>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="role" value="HEAD" checked="{{ isHead }}" onChange="{{ onRoleHead }}"><span>หัวหน้าวอร์ด</span></label>
+            <label class="seg-opt"><input type="radio" name="role" value="NURSE" checked="{{ isNurse }}" onChange="{{ onRoleNurse }}"><span>พยาบาลเวร</span></label>
+          </div>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="noprint" style="border-bottom:1px solid var(--color-divider);background:#ffffff">
+    <div data-m="nav" style="max-width:1560px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div data-m="tabs" style="display:flex;flex-wrap:wrap;gap:0">
+        <button onClick="{{ goMatrix }}" style="{{ tabStyleMatrix }}" style-hover="background:color-mix(in srgb, var(--color-text) 5%, transparent)">ตารางจัดเวร</button>
+        <button onClick="{{ goRequests }}" style="{{ tabStyleRequests }}" style-hover="background:color-mix(in srgb, var(--color-text) 5%, transparent)">คำขอเวร<span style="{{ pendingBadgeStyle }}">{{ pendingCount }}</span></button>
+        <button onClick="{{ goAnalytics }}" style="{{ tabStyleAnalytics }}" style-hover="background:color-mix(in srgb, var(--color-text) 5%, transparent)">ชั่วโมงทำงาน &amp; OT</button>
+      </div>
+      <div data-m="tools" style="display:flex;align-items:center;gap:8px;padding:8px 0">
+        <button class="btn" onClick="{{ lockHead }}" style="{{ lockHeadStyle }}">ออกจากสิทธิ์หัวหน้า</button>
+        <input type="month" class="input" value="{{ selectedMonth }}" onChange="{{ onMonthChange }}" title="เลือกเดือนที่ต้องการดู — ข้อมูลแต่ละเดือนแยกกัน" style="width:150px;font-size:13px">
+        <span style="{{ monthCountStyle }}">{{ monthCount }}</span>
+        <button class="btn btn-secondary" onClick="{{ openSwap }}" style="height:36px;font-size:13px;white-space:nowrap">แลกเวร/ยกเวร</button>
+        <button class="btn btn-secondary" onClick="{{ openNurses }}" style="height:36px;font-size:13px;white-space:nowrap">รายชื่อพยาบาล · {{ nurseCount }}</button>
+        <button onClick="{{ openSheetsFromChip }}" style="{{ syncChipStyle }}" title="สถานะการซิงค์กับฐานข้อมูล"><span style="{{ syncDotStyle }}"></span>{{ syncChipLabel }}</button>
+        <button class="btn btn-secondary btn-icon" onClick="{{ doPrint }}" title="พิมพ์ตาราง">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main data-m="main" style="flex:1;max-width:1560px;width:100%;margin:0 auto;padding:22px">
+
+    <sc-if value="{{ tabMatrix }}" hint-placeholder-val="{{ true }}">
+      <section style="display:flex;flex-direction:column;gap:18px">
+
+        <div class="noprint" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between">
+          <div data-m="brushcol" style="display:flex;flex-direction:column;gap:9px;flex:0 1 auto;min-width:455px">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700)">{{ brushLabel }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <sc-for list="{{ brushes }}" as="b" hint-placeholder-count="6">
+                <button onClick="{{ b.pick }}" style="{{ b.style }}" title="{{ b.title }}">
+                  <span style="font-family:var(--font-heading);font-size:13px;letter-spacing:.02em">{{ b.code }}</span>
+                  <span style="font-size:11.5px">{{ b.label }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="{{ lockBannerStyle }}">🔒 {{ lockBanner }}</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+              <div style="font-size:12px;color:var(--color-neutral-700);max-width:520px;text-wrap:pretty;flex:1;min-width:220px">{{ hint }}</div>
+              <button class="btn" onClick="{{ toggleLock }}" style="{{ lockBtnStyle }}">{{ lockBtnLabel }}</button>
+              <button class="btn btn-secondary" onClick="{{ clearAll }}" style="{{ clearAllStyle }}">{{ clearAllLabel }}</button>
+            </div>
+          </div>
+
+          <div class="blueprint" style="padding:12px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;background:#ffffff;flex:1 1 260px;min-width:0">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <sc-for list="{{ coverage }}" as="c" hint-placeholder-count="3">
+              <div style="min-width:0">
+                <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-600)">{{ c.label }}</div>
+                <div style="font-family:var(--font-heading);font-size:26px;line-height:1.1;color:{{ c.tone }}">{{ c.value }}</div>
+                <div style="font-size:11px;color:var(--color-neutral-700)">{{ c.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div class="blueprint" style="background:#ffffff">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div id="rosterScroll" style="overflow-x:auto;overflow-y:visible">
+            <div id="rosterSheet" style="min-width:max-content" onPointerUp="{{ endPaint }}" onPointerLeave="{{ endPaint }}">
+
+              <div style="display:flex;border-bottom:1px solid var(--color-divider)">
+                <div data-m="name" style="{{ headNameStyle }}">รายชื่อ / วันที่</div>
+                <sc-for list="{{ days }}" as="d" hint-placeholder-count="30">
+                  <div style="{{ d.headStyle }}">
+                    <div style="font-size:9.5px;letter-spacing:.06em;color:var(--color-neutral-600)">{{ d.dow }}</div>
+                    <div style="font-family:var(--font-heading);font-size:15px;line-height:1.1">{{ d.day }}</div>
+                  </div>
+                </sc-for>
+                <div style="{{ headSumStyle }}">D / N / OFF / VA</div>
+              </div>
+
+              <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+                <div style="{{ row.rowStyle }}">
+                  <div data-m="name" style="{{ row.nameStyle }}">
+                    <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:nowrap">
+                      <span style="font-weight:600;font-size:13px;word-break:keep-all;overflow-wrap:normal">{{ row.name }}</span>
+                      <span style="{{ row.selfTagStyle }}">คุณ</span>
+                    </div>
+                    <div style="font-size:10.5px;color:var(--color-neutral-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.position }}</div>
+                  </div>
+                  <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="30">
+                    <div data-n="{{ cell.nurseId }}" data-d="{{ cell.day }}" onPointerDown="{{ startPaint }}" onPointerEnter="{{ overPaint }}" title="{{ cell.title }}" style="{{ cell.style }}" style-hover="outline:1px solid var(--color-accent);outline-offset:-1px">{{ cell.code }}<span style="{{ cell.dotStyle }}"></span></div>
+                  </sc-for>
+                  <div style="{{ row.sumStyle }}">
+                    <span class="tag" style="font-family:var(--font-heading);background:var(--shift-d-bg);color:var(--shift-d-ink);border:1px solid var(--shift-d-bd)">D {{ row.sumD }}</span>
+                    <span class="tag" style="font-family:var(--font-heading);background:var(--shift-n-bg);color:var(--shift-n-ink);border:1px solid var(--shift-n-bd)">N {{ row.sumN }}</span>
+                    <span class="tag" style="font-family:var(--font-heading);background:var(--shift-off-bg);color:var(--shift-off-ink);border:1px solid var(--shift-off-bd)">OFF {{ row.sumOff }}</span>
+                    <span style="{{ row.vaTagStyle }}">VA {{ row.sumVa }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <div style="display:flex;border-top:1px solid var(--color-text)">
+                <div style="{{ footNameStyle }}">
+                  <div style="font-family:var(--font-heading);font-size:12.5px;letter-spacing:.04em">กำลังคนต่อวัน</div>
+                  <div style="font-size:10.5px;color:var(--color-neutral-700)">เตือนเมื่อ D หรือ N ต่ำกว่า {{ minPerShift }}</div>
+                </div>
+                <sc-for list="{{ dayStats }}" as="s" hint-placeholder-count="30">
+                  <div style="{{ s.style }}">
+                    <div style="{{ s.dStyle }}">{{ s.D }}</div>
+                    <div style="{{ s.nStyle }}">{{ s.N }}</div>
+                  </div>
+                </sc-for>
+                <div style="{{ footSumStyle }}">{{ shortfallLabel }}</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px">
+          <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-600)">สัญลักษณ์</span>
+          <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+            <span style="display:inline-flex;align-items:center;gap:7px">
+              <span style="{{ l.chipStyle }}">{{ l.code }}</span>
+              <span style="color:var(--color-neutral-800)">{{ l.label }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ tabRequests }}" hint-placeholder-val="{{ false }}">
+      <section style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+          <div>
+            <h2 style="margin:0;font-size:22px">คำขอเวรและขอหยุด</h2>
+            <p style="margin:3px 0 0;font-size:12.5px;color:var(--color-neutral-700)">{{ requestSubtitle }}</p>
+          </div>
+          <button class="btn btn-primary" onClick="{{ openRequest }}" style="{{ newRequestStyle }}">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            ยื่นคำขอใหม่
+          </button>
+        </div>
+
+        <sc-if value="{{ hasRequests }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px">
+            <sc-for list="{{ requestCards }}" as="r" hint-placeholder-count="2">
+              <div class="blueprint" style="padding:16px;display:flex;flex-direction:column;gap:12px;background:#ffffff">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div style="display:flex;gap:14px;align-items:flex-start">
+                  <div style="{{ r.dateStyle }}">
+                    <div style="font-size:9.5px;letter-spacing:.1em;opacity:.75">{{ r.monthShort }}</div>
+                    <div style="font-family:var(--font-heading);font-size:28px;line-height:1">{{ r.date }}</div>
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-weight:600;font-size:14px">{{ r.nurseName }}</div>
+                    <div style="{{ r.plainStyle }}">ขอลง: {{ r.shiftLabel }}</div>
+                    <div style="{{ r.swapStyle }}">{{ r.swapLine }}</div>
+                    <div style="{{ r.warnStyle }}">{{ r.warnText }}</div>
+                    <div style="font-size:11px;color:var(--color-neutral-600);margin-top:4px">ยื่นเมื่อ {{ r.submittedAt }} · {{ r.id }}</div>
+                  </div>
+                  <span style="{{ r.statusStyle }}">{{ r.statusLabel }}</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--color-divider);padding-top:11px">
+                  <button class="btn btn-primary" onClick="{{ r.approve }}" style="{{ r.approveStyle }}">อนุมัติ</button>
+                  <button class="btn btn-secondary" onClick="{{ r.reject }}" style="{{ r.rejectStyle }}">ไม่อนุมัติ</button>
+                  <button class="btn btn-secondary" onClick="{{ r.cancel }}" style="{{ r.cancelStyle }}">ยกเลิกคำขอ</button>
+                  <span style="{{ r.lockedStyle }}">พิจารณาแล้ว — แก้ได้จากตารางจัดเวร</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ noRequests }}" hint-placeholder-val="{{ false }}">
+          <div class="blueprint" style="padding:46px 20px;text-align:center;color:var(--color-neutral-600);background:#ffffff">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="font-family:var(--font-heading);font-size:18px;color:var(--color-neutral-800)">ยังไม่มีคำขอในเดือนนี้</div>
+            <div style="font-size:12.5px;margin-top:4px">คำขอที่ยื่นจะขึ้นรออนุมัติที่นี่ พร้อมทำเครื่องหมายไว้ในตารางจัดเวร</div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ tabAnalytics }}" hint-placeholder-val="{{ false }}">
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;align-items:start">
+        <div class="blueprint" style="grid-column:1/-1;padding:18px;background:#ffffff">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px">
+            <div>
+              <h2 style="margin:0;font-size:21px">สรุปชั่วโมงทำงานและ OT รายบุคคล</h2>
+              <p style="margin:3px 0 0;font-size:12.5px;color:var(--color-neutral-700)">เวรเช้า D = 12 ชม. · เวรดึก N = 12 ชม. · ส่วนที่เกินเกณฑ์นับเป็น OT</p>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px">
+              <span style="letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:var(--color-neutral-600)">เกณฑ์ชั่วโมง · {{ monthLabel }}</span>
+              <input type="number" class="input" value="{{ targetHours }}" onChange="{{ onTargetChange }}" style="width:82px;text-align:center;font-family:var(--font-heading);font-size:15px">
+            </label>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="table" style="min-width:680px">
+              <thead>
+                <tr>
+                  <th>พยาบาล</th>
+                  <th style="text-align:center">เวรเช้า D</th>
+                  <th style="text-align:center">เวรดึก N</th>
+                  <th style="text-align:center">เพิ่ม / ลดชั่วโมงการทำงาน<div style="font-weight:400;font-size:10.5px;color:var(--color-neutral-600)">ระบุวัน/เดือน/ปี</div></th>
+                  <th style="text-align:center">เช้าต่อดึกในวันเดียวกัน<div style="font-weight:400;font-size:10.5px;color:var(--color-neutral-600)">ลงเวรเช้าแล้วต่อเวรดึกคืนนั้น</div></th>
+                  <th style="text-align:center">OFF / VA</th>
+                  <th style="text-align:center">รวมชั่วโมง</th>
+                  <th style="text-align:center">OT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+                  <tr>
+                    <td style="font-size:13px">{{ row.name }}<div style="font-size:10.5px;color:var(--color-neutral-600)">{{ row.position }}</div></td>
+                    <td style="text-align:center;font-family:var(--font-heading);font-size:16px">{{ row.sumD }}</td>
+                    <td style="text-align:center;font-family:var(--font-heading);font-size:16px">{{ row.sumN }}</td>
+                    <td style="text-align:center;white-space:nowrap">
+                      <button class="btn btn-secondary" onClick="{{ row.openExtra }}" style="height:28px;font-size:12px;white-space:nowrap">{{ row.extraLabel }}</button>
+                    </td>
+                    <td style="text-align:center;white-space:nowrap"><span style="{{ row.quickStyle }}">{{ row.quickTurn }}</span></td>
+                    <td style="text-align:center;font-family:var(--font-heading);font-size:16px;color:var(--color-neutral-700)">{{ row.sumOffVa }}</td>
+                    <td style="text-align:center;font-family:var(--font-heading);font-size:17px">{{ row.hours }} ชม.</td>
+                    <td style="text-align:center"><span style="{{ row.otStyle }}">{{ row.otLabel }}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="blueprint" style="padding:18px;display:flex;flex-direction:column;gap:12px;background:#ffffff">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="card-kicker">กฎการจัดเวร {{ ward }}</div>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--color-neutral-800)">
+            <li>เวรเช้า D 07:00–19:00 · เวรดึก N 19:00–07:00 (12 ชั่วโมง)</li>
+            <li>ทุกวันต้องมีเวรเช้าอย่างน้อย {{ minPerShift }} คน และเวรดึกอย่างน้อย {{ minPerShift }} คน — วันที่ไม่ครบจะถูกทำเครื่องหมายในแถวกำลังคน</li>
+            <li>ลาพักร้อน (VA) ลาป่วย (SICK) และอบรม (TRAIN) คิดวันละ 8 ชั่วโมง</li>
+            <li>ชั่วโมงรวมส่วนที่เกิน {{ targetHours }} ชม./เดือน นับเป็น OT</li>
+            <li>คำขอของพยาบาลจะปรากฏในตารางเป็นช่องรออนุมัติ จนหัวหน้าวอร์ดพิจารณา</li>
+          </ul>
+        </div>
+
+        <div class="blueprint" style="padding:18px;display:flex;flex-direction:column;gap:14px;background:#ffffff">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="card-kicker">สถานะข้อมูล</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px">
+            <span style="color:var(--color-neutral-700)">ฐานข้อมูล</span>
+            <span style="{{ sheetStatusStyle }}">{{ sheetStatusLabel }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px">
+            <span style="color:var(--color-neutral-700)">ช่องที่ยังไม่ลงเวร</span>
+            <span style="font-family:var(--font-heading);font-size:18px">{{ emptyCells }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px">
+            <span style="color:var(--color-neutral-700)">วันที่กำลังคนไม่ครบ</span>
+            <span style="font-family:var(--font-heading);font-size:18px">{{ shortfallDays }}</span>
+          </div>
+          <button class="btn btn-secondary" onClick="{{ openSheets }}" style="height:36px;font-size:13px">ตั้งค่าการเชื่อมต่อ</button>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+
+  <footer class="noprint" style="border-top:1px solid var(--color-divider);padding:14px 22px;font-size:11.5px;color:var(--color-neutral-600);text-align:center">
+    {{ ward }} · {{ hospital }} · ตารางเวรประจำ {{ monthLabel }}
+  </footer>
+
+  <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ toastStyle }}">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      {{ toastMsg }}
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ swapModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:520px;padding:20px;max-height:90vh;overflow-y:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">แลกเวรระหว่างพยาบาล</div>
+            <h3 style="margin:2px 0 0;font-size:20px">{{ monthLabel }}</h3>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closeSwap }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:14px">
+          <div style="display:flex;gap:6px">
+            <button class="btn" onClick="{{ setKindSwap }}" style="{{ kindSwapStyle }}">⇄ แลกเวร</button>
+            <button class="btn" onClick="{{ setKindGive }}" style="{{ kindGiveStyle }}">→ ยกเวรให้</button>
+          </div>
+          <div style="{{ partRowStyle }}">
+            <span style="font-size:12px;color:var(--color-neutral-700)">วันนี้คุณเป็นเช้า+ดึก — ยกส่วนไหน:</span>
+            <button class="btn" onClick="{{ setPartAll }}" style="{{ partAllStyle }}">ทั้งหมด</button>
+            <button class="btn" onClick="{{ setPartD }}" style="{{ partDStyle }}">เฉพาะเช้า</button>
+            <button class="btn" onClick="{{ setPartN }}" style="{{ partNStyle }}">เฉพาะดึก</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+            <label style="display:flex;flex-direction:column;gap:5px">
+              <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">{{ myDayLabel }}</span>
+              <select class="input" value="{{ swapMyDay }}" onChange="{{ onSwapMyDay }}" style="font-size:13px">
+                <sc-for list="{{ swapDays }}" as="d" hint-placeholder-count="30">
+                  <option value="{{ d.day }}" disabled="{{ d.past }}">{{ d.label }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:5px">
+              <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">{{ withLabel }}</span>
+              <select class="input" value="{{ swapWith }}" onChange="{{ onSwapWith }}" style="font-size:13px">
+                <option value="">— เลือกพยาบาล —</option>
+                <sc-for list="{{ swapOthers }}" as="o" hint-placeholder-count="4">
+                  <option value="{{ o.id }}">{{ o.name }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <label style="{{ theirDayStyle }}">
+              <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">เวรของเพื่อน</span>
+              <select class="input" value="{{ swapTheirDay }}" onChange="{{ onSwapTheirDay }}" style="font-size:13px">
+                <sc-for list="{{ swapDays }}" as="d" hint-placeholder-count="30">
+                  <option value="{{ d.day }}" disabled="{{ d.past }}">{{ d.label }}</option>
+                </sc-for>
+              </select>
+            </label>
+          </div>
+          <div style="{{ swapPreviewStyle }}">{{ swapPreview }}</div>
+          <button class="btn btn-primary blueprint" onClick="{{ doSwap }}" style="height:36px;align-self:flex-start;white-space:nowrap">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            {{ swapActionLabel }}
+          </button>
+          <div style="{{ swapHintStyle }}">{{ swapHint }}</div>
+          <div style="border-top:1px solid var(--color-divider);padding-top:12px">
+            <div class="card-kicker" style="margin-bottom:8px">ประวัติการแลกเวรเดือนนี้</div>
+            <div style="{{ swapLogEmptyStyle }}">ยังไม่มีการแลกเวร</div>
+            <div style="max-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:6px">
+            <sc-for list="{{ swapLog }}" as="x" hint-placeholder-count="2">
+              <div style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--color-divider)">
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:13px">{{ x.line }}</div>
+                  <div style="font-size:11px;color:var(--color-neutral-600)">{{ x.meta }}</div>
+                </div>
+                <button class="btn btn-ghost" onClick="{{ x.remove }}" style="{{ x.removeStyle }}">ลบ</button>
+              </div>
+            </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;border-top:1px solid var(--color-divider);padding-top:14px">
+            <button class="btn btn-secondary" onClick="{{ closeSwap }}" style="height:36px;white-space:nowrap">ปิด</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ extraModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:480px;padding:20px;max-height:90vh;overflow-y:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">เพิ่ม / ลดชั่วโมงการทำงาน</div>
+            <h3 style="margin:2px 0 0;font-size:20px">{{ extraNurseName }}</h3>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closeExtra }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:14px">
+          <div style="display:flex;gap:6px">
+            <button class="btn" onClick="{{ setExtraPlus }}" style="{{ extraPlusStyle }}">+ เพิ่มชั่วโมง</button>
+            <button class="btn" onClick="{{ setExtraMinus }}" style="{{ extraMinusStyle }}">− ลดชั่วโมง</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label style="display:flex;flex-direction:column;gap:5px;flex:1 1 170px">
+              <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">วัน/เดือน/ปี</span>
+              <input type="date" class="input" value="{{ extraDate }}" onChange="{{ onExtraDate }}" style="font-size:13px">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:5px;width:110px">
+              <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">ชั่วโมง</span>
+              <input type="number" min="0" step="0.5" class="input" value="{{ extraHrs }}" onChange="{{ onExtraHrs }}" placeholder="4" style="font-size:13px">
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">หมายเหตุ (ถ้ามี)</span>
+            <input type="text" class="input" value="{{ extraNote }}" onChange="{{ onExtraNote }}" placeholder="เช่น ช่วยเวรบ่าย, อบรม" style="font-size:13px">
+          </label>
+          <button class="btn btn-primary blueprint" onClick="{{ saveExtra }}" style="height:36px;align-self:flex-start;white-space:nowrap">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            เพิ่มรายการ
+          </button>
+          <div style="border-top:1px solid var(--color-divider);padding-top:12px">
+            <div class="card-kicker" style="margin-bottom:8px">รายการที่บันทึกไว้</div>
+            <div style="{{ extraEmptyStyle }}">ยังไม่มีรายการ</div>
+            <sc-for list="{{ extraList }}" as="x" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--color-divider);font-size:13px">
+                <span style="width:110px;flex:none">{{ x.dateLabel }}</span>
+                <span style="{{ x.hoursStyle }}">{{ x.hours }}</span>
+                <span style="flex:1;min-width:0;color:var(--color-neutral-700);font-size:12px">{{ x.note }}</span>
+                <button class="btn btn-ghost" onClick="{{ x.remove }}" style="font-size:12px;padding:2px 8px;color:var(--alert)">ลบ</button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:flex-end;border-top:1px solid var(--color-divider);padding-top:14px">
+            <button class="btn btn-secondary" onClick="{{ closeExtra }}" style="height:36px;white-space:nowrap">ปิด</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ pwModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:380px;padding:20px;max-height:90vh;overflow-y:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">สิทธิ์การใช้งาน</div>
+            <h3 style="margin:2px 0 0;font-size:20px">เข้าสู่สิทธิ์หัวหน้าวอร์ด</h3>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closePw }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:14px">
+          <p style="margin:0;font-size:12.5px;color:var(--color-neutral-700);text-wrap:pretty">การจัดเวร ล้างตาราง และอนุมัติคำขอ ต้องใช้รหัสผ่านของหัวหน้าหอผู้ป่วย</p>
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">รหัสผ่าน</span>
+            <input type="password" class="input" value="{{ pwInput }}" onChange="{{ onPwInput }}" onKeyDown="{{ onPwKey }}" placeholder="••••" autoFocus="{{ true }}" style="font-size:15px;letter-spacing:.2em">
+          </label>
+          <div style="{{ pwErrorStyle }}">{{ pwError }}</div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--color-divider);padding-top:14px">
+            <button class="btn btn-secondary" onClick="{{ closePw }}" style="height:36px;white-space:nowrap">ยกเลิก</button>
+            <button class="btn btn-primary blueprint" onClick="{{ submitPw }}" style="height:36px;white-space:nowrap">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              เข้าใช้งาน
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ requestModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:60;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:430px;padding:20px;max-height:90vh;overflow-y:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">แบบฟอร์ม</div>
+            <h3 style="margin:2px 0 0;font-size:20px">ยื่นคำขอเวร / ขอหยุด</h3>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closeRequest }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:14px">
+          <div style="font-size:12.5px;color:var(--color-neutral-700)">ผู้ยื่น: {{ currentNurseName }} · เดือน {{ monthLabel }}</div>
+          <label class="field" style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">ประเภทที่ขอ</span>
+            <select class="input" value="{{ formType }}" onChange="{{ onFormType }}">
+              <option value="REQ_OFF">ขอหยุดพิเศษ (REQ)</option>
+              <option value="D">ขอลงเวรเช้า D 07:00–19:00</option>
+              <option value="N">ขอลงเวรดึก N 19:00–07:00</option>
+              <option value="DN">ขอลงเวรเช้าควบดึก DN 24 ชม.</option>
+              <option value="SICK">ลาป่วย (คิด 8 ชม.)</option>
+              <option value="TRAIN">อบรม (คิด 8 ชม.)</option>
+              <option value="OFF">ขอวันหยุดประจำสัปดาห์ (OFF)</option>
+              <option value="VA">ขอลาพักผ่อน (VA · คิด 8 ชม.)</option>
+            </select>
+          </label>
+          <label class="field" style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">วันที่</span>
+            <select class="input" value="{{ formDay }}" onChange="{{ onFormDay }}">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="30">
+                <option value="{{ d.day }}">วันที่ {{ d.day }} ({{ d.dow }})</option>
+              </sc-for>
+            </select>
+          </label>
+          <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--color-divider);padding-top:14px">
+            <button class="btn btn-secondary" onClick="{{ closeRequest }}" style="height:36px;white-space:nowrap">ยกเลิก</button>
+            <button class="btn btn-primary blueprint" onClick="{{ submitRequest }}" style="height:36px;white-space:nowrap">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              ส่งคำขอ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ nurseModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:60;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:620px;padding:20px;max-height:86vh;overflow:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">บุคลากร</div>
+            <h3 style="margin:2px 0 0;font-size:20px">รายชื่อพยาบาล {{ ward }} · {{ nurseCount }} ท่าน</h3>
+            <div style="font-size:11.5px;color:var(--color-neutral-600);margin-top:2px">รายชื่อของ {{ monthLabel }} — แยกจากเดือนอื่น</div>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closeNurses }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:14px">
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">เพิ่มรายชื่อ — หนึ่งบรรทัดต่อหนึ่งคน (ชื่อ, ตำแหน่ง)</span>
+            <textarea class="input" rows="3" value="{{ bulkInput }}" onChange="{{ onBulkInput }}" placeholder="น.ส.สมหญิง พากเพียร, พยาบาลวิชาชีพ&#10;น.ส.อาภัสรา แจ่มใส, ผู้ช่วยพยาบาล"></textarea>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:5px;max-width:280px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">ตำแหน่งตั้งต้น (ถ้าไม่ระบุท้ายบรรทัด)</span>
+            <select class="input" value="{{ bulkPosition }}" onChange="{{ onBulkPosition }}" style="font-size:13px">
+              <option value="พยาบาลวิชาชีพ">พยาบาลวิชาชีพ</option>
+              <option value="หัวหน้าหอผู้ป่วย">หัวหน้าหอผู้ป่วย</option>
+              <option value="พยาบาลเทคนิค">พยาบาลเทคนิค</option>
+              <option value="ผู้ช่วยพยาบาล">ผู้ช่วยพยาบาล</option>
+              <option value="ผู้ช่วยเหลือคนไข้">ผู้ช่วยเหลือคนไข้</option>
+            </select>
+          </label>
+          <button class="btn btn-primary blueprint" onClick="{{ addNurses }}" style="height:36px;align-self:flex-start">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            นำเข้ารายชื่อ
+          </button>
+          <div style="border-top:1px solid var(--color-divider);padding-top:12px;display:flex;flex-direction:column">
+            <sc-for list="{{ nurseRows }}" as="n" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent)">
+                <div style="display:flex;align-items:baseline;gap:9px;min-width:0">
+                  <span style="font-family:var(--font-heading);font-size:13px;color:var(--color-neutral-600);width:20px">{{ n.index }}</span>
+                  <span style="font-size:13.5px;font-weight:600">{{ n.name }}</span>
+                  <select class="input" value="{{ n.position }}" onChange="{{ n.setPosition }}" style="height:28px;font-size:11.5px;padding:0 6px;width:auto">
+                    <option value="พยาบาลวิชาชีพ">พยาบาลวิชาชีพ</option>
+                    <option value="หัวหน้าหอผู้ป่วย">หัวหน้าหอผู้ป่วย</option>
+                    <option value="พยาบาลเทคนิค">พยาบาลเทคนิค</option>
+                    <option value="ผู้ช่วยพยาบาล">ผู้ช่วยพยาบาล</option>
+                    <option value="ผู้ช่วยเหลือคนไข้">ผู้ช่วยเหลือคนไข้</option>
+                  </select>
+                </div>
+                <button class="btn btn-secondary" onClick="{{ n.remove }}" style="height:30px;font-size:12px">ลบ</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetModal }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position:fixed;inset:0;z-index:60;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="dialog blueprint" style="background:#ffffff;width:100%;max-width:520px;padding:20px;max-height:90vh;overflow-y:auto">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:11px">
+          <div>
+            <div class="card-kicker">การเชื่อมต่อ</div>
+            <h3 style="margin:2px 0 0;font-size:20px">ฐานข้อมูล Supabase</h3>
+          </div>
+          <button class="btn btn-ghost" onClick="{{ closeSheets }}" style="font-size:20px;line-height:1;padding:2px 8px">×</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:14px">
+          <p style="margin:0;font-size:12.5px;color:var(--color-neutral-700);text-wrap:pretty">เก็บข้อมูลทั้งหมด (ตารางเวรแยกรายเดือน รายชื่อพยาบาล คำขอ ประวัติแลกเวร และการตั้งค่า) ไว้บน Supabase — ตั้งค่ามาให้แล้ว ทุกเครื่องที่เปิดลิงก์นี้ใช้ฐานข้อมูลเดียวกันทันที</p>
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Project URL</span>
+            <input type="url" class="input" value="{{ sheetUrl }}" onChange="{{ onSheetUrl }}" placeholder="https://xxxx.supabase.co" style="font-family:ui-monospace,monospace;font-size:12px">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-600)">Publishable / anon key</span>
+            <input type="text" class="input" value="{{ supaKey }}" onChange="{{ onSupaKey }}" placeholder="sb_publishable_..." style="font-family:ui-monospace,monospace;font-size:12px">
+          </label>
+          <div style="{{ liveErrorStyle }}">⚠ {{ liveErrorText }}</div>
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer">
+            <input type="checkbox" checked="{{ autoSync }}" onChange="{{ toggleAutoSync }}" style="margin-top:2px;width:16px;height:16px;accent-color:var(--brand-mid)">
+            <span style="font-size:12.5px;line-height:1.4">
+              บันทึกอัตโนมัติทุกครั้งที่แก้ตาราง
+              <span style="display:block;font-size:11px;color:var(--color-neutral-600)">{{ lastSyncLabel }}</span>
+            </span>
+          </label>
+          <p style="margin:0;font-size:11.5px;color:var(--color-neutral-700);text-wrap:pretty">ข้อมูลเก็บในตาราง <code style="font-family:ui-monospace,monospace">roster</code> — แถว <code style="font-family:ui-monospace,monospace">meta</code> เก็บรายชื่อและการตั้งค่า ส่วนแต่ละเดือนเก็บแยกแถวเป็น <code style="font-family:ui-monospace,monospace">m:2026-10</code> จึงแก้คนละเดือนพร้อมกันได้โดยไม่ทับกัน</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;border-top:1px solid var(--color-divider);padding-top:14px">
+            <button class="btn btn-secondary" onClick="{{ closeSheets }}" style="height:36px;white-space:nowrap">ปิด</button>
+            <button class="btn btn-secondary" onClick="{{ retrySync }}" style="height:36px;white-space:nowrap">ลองใหม่</button>
+            <button class="btn btn-secondary" onClick="{{ pullSheets }}" style="height:36px;white-space:nowrap">{{ pullLabel }}</button>
+            <button class="btn btn-secondary" onClick="{{ importSheets }}" style="{{ importStyle }}">นำเข้าจาก Google Sheets เดิม</button>
+            <button class="btn btn-primary blueprint" onClick="{{ pushSheets }}" style="height:36px;white-space:nowrap">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              {{ pushLabel }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;wardName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ward 5&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;หน่วยงาน&quot;},&quot;hospitalName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;โรงพยาบาลวิชัยเวชอินเตอร์เนชั่นแนล สมุทรสาคร&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;หน่วยงาน&quot;},&quot;supabaseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://smovkxfwpkjtutimauyw.supabase.co&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;ฐานข้อมูล&quot;},&quot;headPassword&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2565&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;สิทธิ์การใช้งาน&quot;},&quot;minPerShift&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;min&quot;:1,&quot;max&quot;:6,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;กฎการจัดเวร&quot;},&quot;targetMonthlyHours&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:168,&quot;min&quot;:96,&quot;max&quot;:260,&quot;step&quot;:4,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;กฎการจัดเวร&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;ตาราง&quot;},&quot;showWeekendTint&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;ตาราง&quot;}}">
+class Component extends DCLogic {
+  shifts = {
+    D:       { code: 'D',   label: 'เวรเช้า 07:00–19:00', short: 'เช้า',   hours: 12 },
+    N:       { code: 'N',   label: 'เวรดึก 19:00–07:00',  short: 'ดึก',    hours: 12 },
+    DN:      { code: 'DN',  label: 'เช้าควบดึก 07:00–07:00 (24 ชม.)', short: 'เช้า+ดึก', hours: 24 },
+    'ยก':    { code: 'OFF', label: 'ยกเวรให้ผู้อื่นแล้ว', short: 'ยกเวรแล้ว', hours: 0 },
+    SICK:    { code: 'SICK', label: 'ลาป่วย (คิด 8 ชม.)',  short: 'ลาป่วย', hours: 8 },
+    TRAIN:   { code: 'TRAIN', label: 'อบรม (คิด 8 ชม.)',   short: 'อบรม',   hours: 8 },
+    OFF:     { code: 'OFF', label: 'วันหยุดประจำสัปดาห์', short: 'หยุด',   hours: 0 },
+    REQ_OFF: { code: 'REQ', label: 'ขอหยุดพิเศษ',         short: 'ขอหยุด', hours: 0 },
+    VA:      { code: 'VA',  label: 'ลาพักผ่อน (คิด 8 ชม.)', short: 'พักร้อน',hours: 8 }
+  };
+
+  thMonths = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  thDows = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+
+  state = {
+    month: '2026-09',
+    months: {},
+    role: 'NURSE',
+    currentNurseId: 'N02',
+    tab: 'matrix',
+    brush: 'D',
+    target: 168,
+    targets: {},
+    nursesM: {},
+    nurses: [
+      { id: 'N01', name: 'นางเพียงพร ส่งบุญแก้ว', position: 'หัวหน้าหอผู้ป่วย' },
+      { id: 'N02', name: 'นางพิชชาภา ฉันทาวิริยาภรณ์', position: 'พยาบาลวิชาชีพ' },
+      { id: 'N03', name: 'น.ส.ปัทมาวรรณ ธรรมเสมอ', position: 'พยาบาลวิชาชีพ' },
+      { id: 'N04', name: 'น.ส.ชนากานต์ แก้วรากมุข', position: 'พยาบาลวิชาชีพ' },
+      { id: 'N05', name: 'น.ส.นภัสสิริ บุตรฉ่ำ', position: 'พยาบาลวิชาชีพ' }
+    ],
+    roster: {},
+    requests: [],
+    toast: null,
+    requestModal: false,
+    nurseModal: false,
+    sheetModal: false,
+    sheetUrl: 'https://smovkxfwpkjtutimauyw.supabase.co',
+    live: false,
+    liveError: '',
+    supaKey: 'sb_publishable_RpeuHkvgKJxukHsLX-BqjQ_sEeeU6kW',
+    syncing: '',
+    autoSync: true,
+    lastSync: '',
+    syncError: '',
+    bulkInput: '',
+    bulkPosition: 'พยาบาลวิชาชีพ',
+    formType: 'REQ_OFF',
+    formDay: 1,
+    swapModal: false,
+    swapWith: '',
+    swapKind: 'SWAP',
+    swapPart: 'ALL',
+    swapMyDay: 1,
+    swapTheirDay: 1,
+    swapLog: [],
+    lockedMonths: {},
+    extraHours: [],
+    extraModal: false,
+    extraNurse: '',
+    extraDate: '',
+    extraHrs: '',
+    extraNote: '',
+    extraMode: 'plus',
+    confirmClear: false,
+    headUnlocked: false,
+    pwModal: false,
+    pwInput: '',
+    pwError: ''
+  };
+
+  painting = false;
+
+  seedDemo() {
+    const days = this.daysIn(this.state.month);
+    const ids = this.state.nurses.map(n => n.id);
+    const roster = {};
+    ids.forEach(id => { roster[id] = {}; });
+    for (let d = 1; d <= days; d++) {
+      const order = ids.map((_, i) => ids[(i + d) % ids.length]);
+      order.forEach((id, i) => {
+        const code = i < 2 ? 'D' : (i < 4 ? 'N' : 'OFF');
+        roster[id][d] = { shift: code, status: 'APPROVED', requestId: null };
+      });
+    }
+    roster['N02'][15] = { shift: 'REQ_OFF', status: 'PENDING', requestId: 'REQ-501' };
+    roster['N03'][18] = { shift: 'VA', status: 'PENDING', requestId: 'REQ-502' };
+    roster['N04'][22] = { shift: '', status: 'APPROVED', requestId: null };
+    roster['N05'][23] = { shift: '', status: 'APPROVED', requestId: null };
+    this.setState({
+      roster,
+      requests: [
+        { id: 'REQ-501', nurseId: 'N02', date: 15, month: '2026-09', shift: 'REQ_OFF', status: 'PENDING', submittedAt: '25 ส.ค. 09:30' },
+        { id: 'REQ-502', nurseId: 'N03', date: 18, month: '2026-09', shift: 'VA', status: 'PENDING', submittedAt: '26 ส.ค. 11:20' }
+      ],
+      target: this.props.targetMonthlyHours ?? 168
+    });
+  }
+
+  componentWillUnmount() { window.removeEventListener('pointerup', this._up); }
+
+  unlockHead() {
+    const pw = this.props.headPassword ?? '2565';
+    if (this.state.pwInput.trim() === String(pw)) {
+      this.setState({ role: 'HEAD', headUnlocked: true, pwModal: false, pwInput: '', pwError: '' });
+      this.toast('เข้าสู่สิทธิ์หัวหน้าวอร์ดแล้ว');
+    } else {
+      this.setState({ pwError: 'รหัสผ่านไม่ถูกต้อง — ติดต่อหัวหน้าหอผู้ป่วยเพื่อขอรหัส' });
+    }
+  }
+
+  daysIn(m) { const [y, mo] = m.split('-').map(Number); return new Date(y, mo, 0).getDate(); }
+
+  min() { return this.props.minPerShift ?? 2; }
+
+  toast(msg, type) {
+    this.setState({ toast: { msg, type: type || 'ok' } });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+
+  emptyRoster(nurses, days) {
+    const r = {};
+    nurses.forEach(n => {
+      r[n.id] = {};
+      for (let d = 1; d <= days; d++) r[n.id][d] = { shift: '', status: 'APPROVED', requestId: null };
+    });
+    return r;
+  }
+
+  // every month's roster, with the one on screen folded back in
+  // every month's nurse list, with the one on screen folded back in
+  allNurses(s) {
+    s = s || this.state;
+    const all = Object.assign({}, s.nursesM, { [s.month]: s.nurses });
+    const months = this.allMonths(s);
+    const base = JSON.stringify(s.nurses);
+    // a merely-browsed month must keep inheriting current staff — pin a list only when
+    // the month has real shifts, or its list genuinely differs from the live one
+    const out = {};
+    Object.keys(all).forEach(m => {
+      if (months[m] || JSON.stringify(all[m]) !== base) out[m] = all[m];
+    });
+    return out;
+  }
+
+  allMonths(s) {
+    s = s || this.state;
+    const all = Object.assign({}, s.months, { [s.month]: s.roster });
+    // a merely-browsed month holds only blank cells — never store or count it
+    const out = {};
+    Object.keys(all).forEach(m => { if (this.hasShifts(all[m])) out[m] = all[m]; });
+    return out;
+  }
+
+  cellFor(nurseId, day) {
+    return (this.state.roster[nurseId] || {})[day] || { shift: '', status: 'APPROVED', requestId: null };
+  }
+
+  setCell(nurseId, day, shift, status, requestId, note) {
+    this.touch();
+    this.setState(s => ({
+      roster: Object.assign({}, s.roster, {
+        [nurseId]: Object.assign({}, s.roster[nurseId], {
+          [day]: { shift: shift, status: status || 'APPROVED', requestId: requestId || null, note: note || '' }
+        })
+      })
+    }));
+  }
+
+  ensureRoster(nurses, days, base) {
+    const roster = Object.assign({}, base || this.state.roster);
+    nurses.forEach(n => {
+      if (!roster[n.id]) roster[n.id] = {};
+      const row = Object.assign({}, roster[n.id]);
+      for (let d = 1; d <= days; d++) if (!row[d]) row[d] = { shift: '', status: 'APPROVED', requestId: null };
+      roster[n.id] = row;
+    });
+    return roster;
+  }
+
+  touch(month) {
+    this._touched = this._touched || {};
+    this._touched[month || this.state.month] = Date.now();
+  }
+
+  // a month is ours to keep while our local change is newer than our last confirmed save of it
+  dirtyMonth(m) {
+    const t = (this._touched || {})[m] || 0;
+    const s = (this._synced || {})[m] || 0;
+    return t > s;
+  }
+
+  isLocked() { return !!this.state.lockedMonths[this.state.month]; }
+
+  paint(nurseId, day) {
+    if (this.isLocked()) { this.toast('ตารางเดือนนี้ถูกล็อกแล้ว — แก้ไขได้เฉพาะการแลกเวรหรือยกเวรที่หัวหน้าวอร์ดอนุมัติ', 'warn'); return; }
+    if (this.state.role !== 'HEAD') {
+      if (nurseId !== this.state.currentNurseId) { this.toast('ยื่นคำขอได้เฉพาะแถวชื่อของตนเอง', 'warn'); return; }
+      this.setState({ requestModal: true, formDay: day });
+      return;
+    }
+    // a cell under a pending request is frozen for the head too — decide or wait for cancellation first
+    if (this.cellFor(nurseId, day).status === 'PENDING') {
+      this.toast('ช่องนี้มีคำขอรออนุมัติ — กดอนุมัติ/ไม่อนุมัติในหน้าคำขอก่อน หรือรอผู้ขอยกเลิก', 'warn');
+      return;
+    }
+    const b = this.state.brush;
+    this.setCell(nurseId, day, b === 'CLEAR' ? '' : b, 'APPROVED', null);
+  }
+
+  // ————— cell styling —————
+  cellStyle(code, status, weekend, isSelf) {
+    const base = {
+      width: this.cw() + 'px', height: '44px', flex: 'none', position: 'relative',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontFamily: 'var(--font-heading)', fontSize: '15px', letterSpacing: '.02em',
+      borderRight: '1px solid color-mix(in srgb, var(--color-text) 9%, transparent)',
+      cursor: 'pointer', userSelect: 'none', touchAction: 'none'
+    };
+    const pending = status === 'PENDING';
+    if (code === 'D') Object.assign(base, { background: 'var(--shift-d-bg)', color: 'var(--shift-d-ink)', fontWeight: 600 });
+    else if (code === 'N') Object.assign(base, { background: 'var(--shift-n-bg)', color: 'var(--shift-n-ink)', fontWeight: 600 });
+    else if (code === 'DN') Object.assign(base, { background: 'linear-gradient(135deg, var(--shift-d-bg) 0 48%, var(--shift-n-bg) 52% 100%)', color: 'var(--shift-n-ink)', fontSize: '12.5px', fontWeight: 700, boxShadow: 'inset 0 0 0 1px var(--shift-n-bd)' });
+    else if (code === 'ยก') Object.assign(base, { background: 'var(--color-neutral-200)', color: 'var(--color-neutral-600)', fontSize: '12.5px', fontWeight: 600, boxShadow: 'inset 0 0 0 1px var(--color-divider)' });
+    else if (code === 'SICK') Object.assign(base, { background: 'var(--alert-bg)', color: 'var(--alert-ink)', fontSize: '12.5px', fontWeight: 600, boxShadow: 'inset 0 0 0 1px var(--alert)' });
+    else if (code === 'TRAIN') Object.assign(base, { background: 'color-mix(in srgb, var(--brand-mid) 16%, #fff)', color: 'var(--brand-deep)', fontSize: '12.5px', fontWeight: 600, boxShadow: 'inset 0 0 0 1px var(--brand-mid)' });
+    else if (code === 'OFF') Object.assign(base, { background: 'var(--shift-off-bg)', color: 'var(--shift-off-ink)', fontSize: '12.5px', fontWeight: 600 });
+    else if (code === 'REQ_OFF') Object.assign(base, { background: 'var(--shift-req-bg)', color: 'var(--shift-req-ink)', boxShadow: 'inset 0 0 0 1px var(--shift-req-bd)', fontSize: '12.5px', fontWeight: 600 });
+    else if (code === 'VA') Object.assign(base, {
+      background: 'repeating-linear-gradient(45deg, var(--shift-va-bg) 0 5px, color-mix(in srgb, var(--shift-va-bd) 55%, var(--shift-va-bg)) 5px 10px)',
+      color: 'var(--shift-va-ink)', fontSize: '12.5px', fontWeight: 600
+    });
+    else Object.assign(base, { background: weekend ? 'var(--alert-bg)' : 'transparent', color: 'var(--color-neutral-400)' });
+    if (pending) base.outline = '1px dashed var(--alert)', base.outlineOffset = '-2px';
+    if (isSelf && !code) base.background = 'color-mix(in srgb, var(--color-accent) 8%, transparent)';
+    return base;
+  }
+
+  cw() { return this.props.density === 'compact' ? 34 : 46; }
+
+  chip(code) {
+    const s = {
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      minWidth: '30px', height: '20px', padding: '0 6px',
+      fontFamily: 'var(--font-heading)', fontSize: '11.5px',
+      border: '1px solid var(--color-divider)'
+    };
+    if (code === 'D') Object.assign(s, { background: 'var(--shift-d-bg)', color: 'var(--shift-d-ink)', borderColor: 'var(--shift-d-bd)' });
+    if (code === 'N') Object.assign(s, { background: 'var(--shift-n-bg)', color: 'var(--shift-n-ink)', borderColor: 'var(--shift-n-bd)' });
+    if (code === 'DN') Object.assign(s, { background: 'linear-gradient(135deg, var(--shift-d-bg) 0 48%, var(--shift-n-bg) 52% 100%)', color: 'var(--shift-n-ink)', borderColor: 'var(--shift-n-bd)' });
+    if (code === 'ยก') Object.assign(s, { background: 'var(--color-neutral-200)', color: 'var(--color-neutral-600)', borderColor: 'var(--color-neutral-300)' });
+    if (code === 'SICK') Object.assign(s, { background: 'var(--alert-bg)', color: 'var(--alert-ink)', borderColor: 'var(--alert)' });
+    if (code === 'TRAIN') Object.assign(s, { background: 'color-mix(in srgb, var(--brand-mid) 16%, #fff)', color: 'var(--brand-deep)', borderColor: 'var(--brand-mid)' });
+    if (code === 'OFF') Object.assign(s, { background: 'var(--shift-off-bg)', color: 'var(--shift-off-ink)', borderColor: 'var(--shift-off-bd)' });
+    if (code === 'REQ_OFF') Object.assign(s, { background: 'var(--shift-req-bg)', color: 'var(--shift-req-ink)', borderColor: 'var(--shift-req-bd)', borderStyle: 'dashed' });
+    if (code === 'VA') Object.assign(s, { background: 'repeating-linear-gradient(45deg, var(--shift-va-bg) 0 5px, color-mix(in srgb, var(--shift-va-bd) 55%, var(--shift-va-bg)) 5px 10px)', color: 'var(--shift-va-ink)', borderColor: 'var(--shift-va-bd)' });
+    if (code === 'CLEAR') Object.assign(s, { background: 'transparent', color: 'var(--color-neutral-700)', borderStyle: 'dashed' });
+    return s;
+  }
+
+  tabStyle(name) {
+    const on = this.state.tab === name;
+    return {
+      display: 'inline-flex', alignItems: 'center', gap: '7px',
+      padding: '14px 16px 12px', border: '0', background: 'transparent',
+      borderBottom: on ? '3px solid var(--brand-mid)' : '3px solid transparent',
+      fontFamily: 'var(--font-heading)', fontSize: '15px', letterSpacing: '.02em',
+      color: on ? 'var(--color-text)' : 'var(--color-neutral-600)',
+      cursor: 'pointer', font: undefined
+    };
+  }
+
+  // ————— requests —————
+  doSwap = () => {
+    const s = this.state;
+    const a = s.currentNurseId, b = s.swapWith;
+    const da = Number(s.swapMyDay), db = s.swapKind === 'GIVE' ? Number(s.swapMyDay) : Number(s.swapTheirDay);
+    if (!b) { this.toast('กรุณาเลือกพยาบาลที่จะแลกเวรด้วย', 'warn'); return; }
+    const give = s.swapKind === 'GIVE';
+    const ca = this.cellFor(a, da).shift;
+    const cbPrev = this.cellFor(b, db).shift;           // what the receiver actually held
+    let cb = give ? '' : cbPrev;                        // handover: recomputed below as the merged shift
+    if (give && !ca) { this.toast('วันที่เลือกยังไม่มีเวรของคุณ — ไม่มีเวรให้ยก', 'warn'); return; }
+    if (!give && !ca && !cb) { this.toast('ทั้งสองวันยังไม่มีเวร — ไม่มีอะไรให้แลก', 'warn'); return; }
+    const lbl = (c) => c ? (this.shifts[c] ? this.shifts[c].short : c) : 'ว่าง';
+    if (this.cellFor(a, da).status === 'PENDING' || this.cellFor(b, db).status === 'PENDING') {
+      this.toast('ช่องนี้มีคำขอรออนุมัติอยู่ — พิจารณาหรือยกเลิกคำขอเดิมก่อน', 'warn');
+      return;
+    }
+    const pastDays = [...new Set([da].concat(give ? [] : [db]))].filter(d => this.pastDay(d));
+    if (pastDays.length) {
+      this.toast('ทำรายการย้อนหลังไม่ได้ — วันที่ ' + pastDays.join(', ') + ' ผ่านไปแล้ว เลือกวันนี้หรือวันถัดไป', 'warn');
+      return;
+    }
+    const portion = this.givePortion(ca, s.swapPart);
+    const g = portion.g, left = portion.left;               // shift handed over / what the giver keeps
+    if (give) {
+      const merged = this.mergeShift(g, cbPrev);
+      if (!merged) {
+        this.toast(['D', 'N', 'DN'].indexOf(ca) === -1
+          ? 'ยกได้เฉพาะเวรเช้า ดึก หรือเช้า+ดึก เท่านั้น'
+          : cbPrev === g
+            ? 'ยกเวรไม่ได้ — เพื่อนลง' + lbl(g) + 'วันเดียวกันอยู่แล้ว'
+            : 'ยกเวรไม่ได้ — ' + lbl(g) + ' รวมกับ ' + lbl(cbPrev) + ' ไม่ได้', 'warn');
+        return;
+      }
+      cb = merged;                                            // receiver's resulting shift
+    } else if (ca && ca === cb) {
+      this.toast('แลกเวรไม่ได้ — ทั้งสองวันเป็น' + lbl(ca) + 'เหมือนกัน', 'warn');
+      return;
+    }
+    const warn = this.swapWarning(a, da, ca, b, db, cb, give, left);
+    const nameA = (s.nurses.find(n => n.id === a) || {}).name || '';
+    const nameB = (s.nurses.find(n => n.id === b) || {}).name || '';
+
+    if (s.role !== 'HEAD') {
+      // a nurse may only PROPOSE — both cells go PENDING under one linked request
+      const id = 'SWP-' + Date.now().toString().slice(-4);
+      const swap = { a, da, ca, b, db, cb, cbPrev, g, left, nameA, nameB, kind: give ? 'GIVE' : 'SWAP' };
+      this.setState(p => ({
+        requests: [{
+          id, nurseId: a, date: da, month: p.month, shift: cb || 'REQ_OFF',
+          status: 'PENDING', swap: swap, warn: warn,
+          reason: (give ? 'ขอยกเวรให้ ' : 'ขอแลกเวรกับ ') + nameB + ' วันที่ ' + db,
+          submittedAt: new Date().toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        }].concat(p.requests),
+        swapModal: false
+      }));
+      this.setCell(a, da, ca, 'PENDING', id,
+        give ? ('รออนุมัติ · ขอยกเวร' + lbl(g) + ' ให้ ' + nameB) : ('รออนุมัติ · ขอแลกเวรกับ ' + nameB + ' วันที่ ' + db));
+      this.setCell(b, db, cbPrev, 'PENDING', id,
+        give ? ('รออนุมัติ · จะรับเวร' + lbl(g) + ' จาก ' + nameA) : ('รออนุมัติ · ขอแลกเวรกับ ' + nameA + ' วันที่ ' + da));
+      this.toast('ส่งคำขอ' + (give ? 'ยกเวรให้ ' : 'แลกเวรกับ ') + nameB + ' แล้ว — รอหัวหน้าวอร์ดอนุมัติ' + (warn ? ' · ' + warn : ''), warn ? 'warn' : '');
+      return;
+    }
+
+    const giveNote = give ? ('ยกเวร' + lbl(g) + ' ให้ ' + nameB + ' วันที่ ' + da) : '';
+    this.setCell(a, da, give ? left : cb, 'APPROVED', null, giveNote);
+    this.setCell(b, db, give ? cb : ca, 'APPROVED', null, give ? ('รับเวร' + lbl(g) + ' จาก ' + nameA) : '');
+    const entry = {
+      id: 'SW' + Date.now(), month: s.month,
+      a, nameA, dayA: da, shiftA: (give ? g : ca) || '—',
+      b, nameB, dayB: db, shiftB: cb || '—',
+      kind: give ? 'GIVE' : 'SWAP',
+      by: s.role === 'HEAD' ? 'หัวหน้าวอร์ด' : nameA,
+      at: new Date().toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    };
+    this.setState(p => ({ swapLog: p.swapLog.concat([entry]), swapModal: false }));
+    const okMsg = give
+      ? 'ยกเวรสำเร็จ: ' + nameA + ' → ' + nameB + ' วันที่ ' + da
+      : 'แลกเวรสำเร็จ: ' + nameA + ' วันที่ ' + da + ' ↔ ' + nameB + ' วันที่ ' + db;
+    this.toast(warn ? okMsg.replace('สำเร็จ', 'แล้ว') + ' — ' + warn : okMsg, warn ? 'warn' : '');
+  };
+
+  // rule check run against the post-swap picture
+  // what the receiver ends up with when `from` is handed onto `onto`; '' = not allowed
+  // a day already past (or today) can no longer be traded
+  pastDay(d) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const parts = this.state.month.split('-');
+    const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(d));
+    return target < today;   // today is still tradeable
+  }
+
+  // a DN holder may hand over only the morning or only the night half
+  partStyle(on) {
+    return { height: '30px', fontSize: '12px', whiteSpace: 'nowrap',
+      background: on ? 'var(--shift-n-solid)' : 'transparent', color: on ? '#fff' : 'var(--color-text)',
+      border: '1px solid ' + (on ? 'var(--shift-n-solid)' : 'var(--color-divider)') };
+  }
+
+  givePortion(ca, part) {
+    if (ca === 'DN' && (part === 'D' || part === 'N')) return { g: part, left: part === 'D' ? 'N' : 'D' };
+    return { g: ca, left: 'ยก' };
+  }
+
+  mergeShift(from, onto) {
+    if (!from) return null;
+    if (['D', 'N', 'DN'].indexOf(from) === -1) return null;   // only real work shifts transfer
+    // a rest-type slot is replaced by the incoming shift; only real work stacks into DN
+    if (!onto || onto === 'ยก' || ['OFF', 'REQ_OFF', 'VA'].indexOf(onto) !== -1) return from;
+    if ((from === 'D' && onto === 'N') || (from === 'N' && onto === 'D')) return 'DN';
+    return null;                                              // same shift, or already 24 ชม. / ลา
+  }
+
+  swapWarning(a, da, ca, b, db, cb, give, left) {
+    const s = this.state, out = [];
+    // model the real post-state: a handover leaves the giver their remainder and merges onto the receiver
+    const after = (id, d) => (id === a && d === da) ? (give ? (left && left !== 'ยก' ? left : '') : cb)
+      : (id === b && d === db) ? (give ? cb : ca)
+      : this.cellFor(id, d).shift;
+    const minN = this.props.minPerShift ?? 2;
+    [...new Set([da, db])].forEach(d => {
+      let D = 0, N = 0;
+      s.nurses.forEach(n => { const c = after(n.id, d); if (c === 'D' || c === 'DN') D++; if (c === 'N' || c === 'DN') N++; });
+      if (D < minN) out.push('วันที่ ' + d + ' เวรเช้าเหลือ ' + D + ' คน');
+      if (N < minN) out.push('วันที่ ' + d + ' เวรดึกเหลือ ' + N + ' คน');
+    });
+    [[a, da], [b, db]].forEach(([id, d]) => {
+      if (after(id, d) === 'DN') out.push('เกิดเวรควบ 24 ชม. วันที่ ' + d);
+      if (d > 1 && after(id, d - 1) === 'N' && after(id, d) === 'D') out.push('ดึกต่อเช้า วันที่ ' + (d - 1) + '→' + d);
+    });
+    return out.length ? 'ตรวจพบ: ' + out.join(' · ') : '';
+  }
+
+  submit = () => {
+    if (this.isLocked()) { this.toast('ตารางเดือนนี้ถูกล็อกแล้ว — ยื่นคำขอใหม่ไม่ได้', 'warn'); return; }
+    const s = this.state;
+    const nurse = s.nurses.find(n => n.id === s.currentNurseId);
+    const id = 'REQ-' + Date.now().toString().slice(-4);
+    const day = Number(s.formDay);
+    this.setState(p => ({
+      requests: [{ id, nurseId: p.currentNurseId, date: day, month: p.month, shift: p.formType, status: 'PENDING', submittedAt: new Date().toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }].concat(p.requests),
+      requestModal: false
+    }));
+    this.setCell(s.currentNurseId, day, s.formType, 'PENDING', id);
+    this.toast('ส่งคำขอวันที่ ' + day + ' แล้ว — รอหัวหน้าวอร์ดพิจารณา');
+  };
+
+  decide(req, ok) {
+    this.setState(p => ({ requests: p.requests.map(r => r.id === req.id ? Object.assign({}, r, { status: ok ? 'APPROVED' : 'REJECTED' }) : r) }));
+    if (req.swap) {
+      const w = req.swap;
+      if (ok) {
+        const giving = w.kind === 'GIVE';
+        const sh = (c) => c ? (this.shifts[c] ? this.shifts[c].short : c) : 'ว่าง';
+        this.setCell(w.a, w.da, giving ? (w.left || 'ยก') : w.cb, 'APPROVED', req.id,
+          giving ? ('ยกเวร' + sh(w.g || w.ca) + ' ให้ ' + w.nameB + ' วันที่ ' + w.da) : '');
+        this.setCell(w.b, w.db, giving ? w.cb : w.ca, 'APPROVED', req.id,
+          giving ? ('รับเวร' + sh(w.ca) + ' จาก ' + w.nameA) : '');
+        this.setState(p => ({ swapLog: p.swapLog.concat([{
+          id: 'SW' + Date.now(), month: p.month,
+          a: w.a, nameA: w.nameA, dayA: w.da, shiftA: w.ca || '—',
+          b: w.b, nameB: w.nameB, dayB: w.db, shiftB: w.cb || '—',
+          kind: w.kind || 'SWAP',
+          by: 'หัวหน้าวอร์ด (อนุมัติ ' + req.id + ')',
+          at: new Date().toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        }]) }));
+        this.toast('อนุมัติแลกเวร ' + w.nameA + ' ↔ ' + w.nameB + ' แล้ว');
+      } else {
+        this.setCell(w.a, w.da, w.ca, 'APPROVED', null);   // restore both originals
+        this.setCell(w.b, w.db, w.cbPrev ?? w.cb, 'APPROVED', null);
+        this.toast('ไม่อนุมัติคำขอแลกเวร ' + req.id, 'warn');
+      }
+      return;
+    }
+    if (ok) { this.setCell(req.nurseId, req.date, req.shift, 'APPROVED', req.id); this.toast('อนุมัติคำขอ ' + req.id + ' แล้ว'); }
+    else { this.setCell(req.nurseId, req.date, '', 'APPROVED', null); this.toast('ไม่อนุมัติคำขอ ' + req.id, 'warn'); }
+  }
+
+  cancel(req) {
+    this.setState(p => ({ requests: p.requests.filter(r => r.id !== req.id) }));
+    if (req.swap) {
+      const w = req.swap;
+      this.setCell(w.a, w.da, w.ca, 'APPROVED', null);
+      this.setCell(w.b, w.db, w.cbPrev ?? w.cb, 'APPROVED', null);
+      this.toast('ยกเลิกคำขอแลกเวรแล้ว');
+      return;
+    }
+    this.setCell(req.nurseId, req.date, '', 'APPROVED', null);
+    this.toast('ยกเลิกคำขอวันที่ ' + req.date + ' แล้ว');
+  }
+
+  // ————— sheets —————
+  componentWillUnmount() {
+    this._gone = true;
+    clearInterval(this._hb);
+    clearTimeout(this._rt);
+    clearTimeout(this._rtRetry);
+    clearInterval(this._slow);
+    if (this._ws) { try { this._ws.close(); } catch (e) {} }
+    clearTimeout(this._save);
+    window.removeEventListener('pointerup', this._up);
+    window.removeEventListener('focus', this._retry);
+    document.removeEventListener('visibilitychange', this._retry);
+  }
+
+  // polling is gone, so a queued save retries on focus instead
+  armRetry() {
+    this._retry = () => {
+      if (!this._pending || this._inflight || document.hidden || this.badUrl()) return;
+      this.push(true);
+    };
+    window.addEventListener('focus', this._retry);
+    document.addEventListener('visibilitychange', this._retry);
+  }
+
+  finishBoot() {
+    const first = (this.state.nurses || [])[0];
+    if (first && this.state.currentNurseId !== first.id) this.setState({ currentNurseId: first.id });
+    // a successful pull — even of an empty month — is real data; never seed over it
+    if (this._pulled || this.hasShifts(this.state.roster)) { this._booted = true; return; }
+    this.seedDemo();
+    if (this.state.sheetUrl) this.toast('ฐานข้อมูลยังไม่มีข้อมูล — แสดงตารางตั้งต้นให้ก่อน', 'warn');
+    setTimeout(() => { this._booted = true; }, 0); // arm autosave only after the seed flushes
+  }
+
+  validSnapshot(d) {
+    if (!d || typeof d !== 'object') return false;
+    if (d.months && typeof d.months === 'object' && Object.keys(d.months).length) return true;
+    return !!(d.roster && typeof d.roster === 'object' && Object.keys(d.roster).length && (d.updatedAt || d.nurses));
+  }
+
+  hasShifts(roster) {
+    if (!roster || typeof roster !== 'object') return false;
+    return Object.keys(roster).some(id => {
+      const days = roster[id];
+      return days && Object.keys(days).some(d => days[d] && days[d].shift);
+    });
+  }
+
+  timedFetch(url, init) {
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), 20000);
+    return fetch(url, Object.assign({ signal: ac.signal, cache: 'no-store' }, init || {}))
+      .finally(() => clearTimeout(t));
+  }
+
+  fail(msg) {
+    this._fails = (this._fails || 0) + 1;
+    this._lastTry = Date.now();
+    this.setState({ syncError: msg, syncing: '' });
+  }
+
+  badUrl() {
+    const u = (this.state.sheetUrl || '').trim();
+    if (!u) return 'ยังไม่ได้ตั้งค่าฐานข้อมูล';
+    if (!/^https:\/\/[\w-]+\.supabase\.co\/?$/.test(u))
+      return 'URL ไม่ถูกต้อง — ต้องเป็น Project URL ของ Supabase';
+    if (!(this.state.supaKey || '').trim()) return 'ยังไม่ได้ใส่ API key';
+    return '';
+  }
+
+  rest(path, init) {
+    const key = this.state.supaKey.trim();
+    const base = this.state.sheetUrl.trim().replace(/\/$/, '');
+    return this.timedFetch(base + '/rest/v1/' + path, Object.assign({}, init, {
+      headers: Object.assign({
+        apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json'
+      }, (init || {}).headers || {})
+    }));
+  }
+
+  snapshot() {
+    const s = this.state;
+    return {
+      month: s.month, months: this.allMonths(s), nurses: s.nurses, nursesM: this.allNurses(s), roster: s.roster, requests: s.requests,
+      extraHours: s.extraHours, swapLog: s.swapLog, lockedMonths: s.lockedMonths, target: s.target, targets: s.targets, minPerShift: s.minPerShift, hospital: s.hospital, ward: s.ward,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  componentDidMount() {
+    this._up = () => { this.painting = false; };
+    window.addEventListener('pointerup', this._up);
+    this._booted = false;
+    let url = '', cache = null;
+    try {
+      url = (this.props.supabaseUrl || '').trim() || 'https://smovkxfwpkjtutimauyw.supabase.co';
+      cache = localStorage.getItem('wardRoster.data');
+    } catch (e) {}
+    // only seed the demo month for a first-time user — never over real data
+    if (!url && !cache) { this.finishBoot(); return; }
+    const patch = {};
+    if (url) patch.sheetUrl = url;
+    try {
+      const d = cache ? JSON.parse(cache) : null;
+      if (this.validSnapshot(d)) Object.assign(patch, {
+        roster: (d.months && d.month && d.months[d.month]) || d.roster,
+        months: Object.assign({}, d.months || {}, d.roster && d.month ? { [d.month]: d.roster } : {}),
+        nursesM: d.nursesM || {},
+        nurses: (d.nursesM && d.month && d.nursesM[d.month]) || d.nurses || this.state.nurses,
+        requests: d.requests || this.state.requests, month: d.month || this.state.month,
+        extraHours: d.extraHours || [],
+        swapLog: d.swapLog || [],
+        lockedMonths: d.lockedMonths || {},
+        target: d.target || this.state.target, targets: d.targets || {}, lastSync: d.updatedAt || ''
+      });
+    } catch (e) {}
+    if (patch.nurses && patch.nurses.length) patch.currentNurseId = patch.nurses[0].id;
+    if (Object.keys(patch).length) this.setState(patch);
+    if (url) setTimeout(() => this.pull(true).then(() => { this.finishBoot(); this.startRealtime(); }), 100);
+    else this.finishBoot();
+  }
+
+  componentDidUpdate() {
+    const s = this.state;
+    // the runtime passes prevProps only — keep our own digest instead of relying on prevState
+    const snap = this.snapshot();
+    const digest = JSON.stringify([s.month, s.months, s.roster, s.nurses, s.nursesM, s.requests, s.extraHours, s.swapLog, s.lockedMonths, s.target, s.targets, s.minPerShift, s.hospital, s.ward]);
+    if (digest === this._lastSnap) return;
+    const first = this._lastSnap === undefined;
+    this._lastSnap = digest;
+    if (first) return;
+    try { localStorage.setItem('wardRoster.data', JSON.stringify(snap)); } catch (e) {}
+    // never auto-push before the initial pull has settled
+    if (!this._booted || !s.autoSync || !s.sheetUrl.trim()) return;
+    clearTimeout(this._save);
+    this._save = setTimeout(() => { this._save = null; this.push(true); }, 150); // immediate; coalesces drag-painting
+  }
+
+  importFromSheets = async () => {
+    const SHEET = 'https://script.google.com/macros/s/AKfycbzpTvg-jwbPoVwwA5CUdc_HGij6wFSKiMdxVWaEM4pY5yOFYqGETYUiLrbMmsyIuKxwzg/exec';
+    this.setState({ syncing: 'pull' });
+    try {
+      const r = await this.timedFetch(SHEET);
+      const d = await r.json();
+      if (!this.validSnapshot(d)) { this.toast('ไม่พบข้อมูลใน Google Sheets เดิม', 'warn'); this.setState({ syncing: '' }); return; }
+      const months = Object.assign({}, d.months || {}, d.roster && d.month ? { [d.month]: d.roster } : {});
+      const merged = Object.assign({}, this.allMonths());
+      Object.keys(months).forEach(m => { if (this.hasShifts(months[m])) merged[m] = months[m]; });
+      this.setState({
+        months: merged,
+        roster: merged[this.state.month] || this.state.roster,
+        nursesM: Object.assign({}, this.allNurses(), d.nursesM || {}),
+        nurses: (d.nursesM && d.nursesM[this.state.month]) || d.nurses || this.state.nurses,
+        requests: d.requests || this.state.requests,
+        extraHours: d.extraHours || this.state.extraHours,
+        swapLog: d.swapLog || this.state.swapLog,
+        lockedMonths: d.lockedMonths || this.state.lockedMonths
+      });
+      this.toast('นำเข้าข้อมูลเดิม ' + Object.keys(merged).length + ' เดือนแล้ว — กำลังบันทึกลงฐานข้อมูล');
+      setTimeout(() => this.push(false), 300);
+    } catch (e) { this.toast('นำเข้าไม่สำเร็จ — ' + (e.message || ''), 'warn'); }
+    this.setState({ syncing: '' });
+  };
+
+  startRealtime() {
+    if (this._ws || this.badUrl()) return;
+    const key = this.state.supaKey.trim();
+    const host = this.state.sheetUrl.trim().replace(/^https:\/\//, '').replace(/\/$/, '');
+    let ws;
+    try { ws = new WebSocket('wss://' + host + '/realtime/v1/websocket?apikey=' + key + '&vsn=1.0.0'); }
+    catch (e) { return; }
+    this._ws = ws;
+    let ref = 0;
+    ws.onopen = () => {
+      ws.send(JSON.stringify({
+        topic: 'realtime:roster', event: 'phx_join', ref: String(++ref),
+        payload: { config: { postgres_changes: [{ event: '*', schema: 'public', table: 'roster' }] } }
+      }));
+      this._hb = setInterval(() => {
+        if (ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++ref) }));
+      }, 25000);
+    };
+    ws.onmessage = (ev) => {
+      let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.event === 'system') {
+        const p = m.payload || {};
+        if (p.status === 'error') {
+          // realtime not enabled for this table — say so instead of claiming live sync
+          this.setState({ live: false, liveError: 'ยังไม่ได้เปิด Realtime สำหรับตาราง roster' });
+          this.armSlowPull();
+        } else if (p.status === 'ok') {
+          this.setState({ live: true, liveError: '' });
+          clearInterval(this._slow);
+        }
+        return;
+      }
+      if (m.event !== 'postgres_changes') return;
+      // our own write echoes back; the per-month dirty check in pull() decides what may be replaced
+      clearTimeout(this._rt);
+      this._rt = setTimeout(() => {
+        if (this._inflight || this._save) return;
+        this.pull(true);
+      }, 700);
+    };
+    ws.onclose = () => {
+      clearInterval(this._hb);
+      this._ws = null;
+      this.setState({ live: false });
+      if (!this._gone) this._rtRetry = setTimeout(() => this.startRealtime(), 4000);   // reconnect
+    };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+
+  // fallback when live updates are unavailable — one quiet pull a minute
+  armSlowPull() {
+    clearInterval(this._slow);
+    this._slow = setInterval(() => {
+      if (this._inflight || this._save || document.hidden || this.badUrl()) return;
+      this.pull(true);
+    }, 60000);
+  }
+
+  pull = async (quiet) => {
+    const bad = this.badUrl();
+    if (bad) {
+      this.setState({ syncError: bad });
+      if (!quiet) this.toast(bad, 'warn');
+      return;
+    }
+    if (this._inflight) return;
+    this._inflight = true;
+    this.setState({ syncing: 'pull' });
+    try {
+      const r = await this.rest('roster?select=id,data');
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 120));
+      const rows = await r.json();
+      const meta = (rows.find(x => x.id === 'meta') || {}).data || {};
+      const months = {};
+      rows.filter(x => x.id.indexOf('m:') === 0).forEach(x => { months[x.id.slice(2)] = x.data; });
+      const data = Object.assign({}, meta, { months, roster: null, updatedAt: meta.updatedAt || new Date().toISOString() });
+      if (!rows.length) data.months = null;
+      if (this.validSnapshot(data)) {
+        // allMonths() as the base so the month being edited right now is never dropped
+        const merged = Object.assign({}, this.allMonths());
+        const take = Object.assign({}, data.months || {},
+          data.roster && data.month ? { [data.month]: data.roster } : {});   // fold a legacy snapshot in as its own month
+        // remote wins, EXCEPT an empty remote month never erases a month we already hold
+        const mine = this.state.month;                                        // the viewer's own choice stays put
+        const metaDirty = !!(this._pending || this._save);
+        Object.keys(take).forEach(m => {
+          if (this.dirtyMonth(m)) return;                  // our unsaved edits to this month win
+          if (this.hasShifts(take[m]) || !this.hasShifts(merged[m])) merged[m] = take[m];
+        });
+        this.setState({
+          roster: merged[mine] || this.state.roster,
+          months: merged,
+          // meta is one shared row — keep ours while a save of it is still pending
+          nursesM: metaDirty ? this.state.nursesM : Object.assign({}, this.allNurses(), data.nursesM || {}),
+          nurses: metaDirty ? this.state.nurses
+            : ((data.nursesM && data.nursesM[mine]) || data.nurses || this.state.nurses),
+          extraHours: metaDirty ? this.state.extraHours : (data.extraHours || this.state.extraHours),
+          swapLog: metaDirty ? this.state.swapLog : (data.swapLog || this.state.swapLog),
+          lockedMonths: metaDirty ? this.state.lockedMonths : (data.lockedMonths || this.state.lockedMonths),
+          requests: metaDirty ? this.state.requests : (data.requests || this.state.requests),
+          target: data.target || this.state.target,
+          targets: metaDirty ? this.state.targets : (data.targets || this.state.targets),
+          hospital: data.hospital || this.state.hospital,
+          ward: data.ward || this.state.ward,
+          minPerShift: data.minPerShift || this.state.minPerShift,
+          lastSync: new Date().toISOString(),
+          syncError: '',
+          sheetModal: quiet ? this.state.sheetModal : false   // a background poll must not close the dialog
+        });
+        this._fails = 0;
+        this._pulled = true;
+        if (this._pending) setTimeout(() => this.push(true), 0);   // flush the queued save
+        if (!quiet) this.toast('ดึงข้อมูลจากฐานข้อมูลสำเร็จ');
+      } else {
+        this._pulled = false;                 // database is genuinely empty — first-ever save
+        this._fails = 0;
+        const localHasData = Object.keys(this.allMonths()).length > 0;
+        this.setState({ syncError: '' });     // no lastSync: nothing is saved yet
+        if (localHasData) {
+          this._pending = true;               // chip stays "ยังไม่ได้บันทึก" until the push lands
+          setTimeout(() => this.push(true), 0);
+          if (!quiet) this.toast('ฐานข้อมูลยังว่าง — กำลังบันทึกข้อมูลในเครื่องขึ้นเป็นครั้งแรก', 'warn');
+        } else if (!quiet) this.toast('ฐานข้อมูลยังว่าง', 'warn');
+      }
+    } catch (e) {
+      const msg = e && e.name === 'AbortError'
+        ? 'ฐานข้อมูลไม่ตอบกลับใน 20 วินาที'
+        : 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ — ' + (e.message || '');
+      this.fail(msg);
+      if (!quiet) this.toast(msg, 'warn');
+    } finally { this._inflight = false; }
+    this.setState({ syncing: '' });
+  };
+
+  push = async (quiet) => {
+    const bad = this.badUrl();
+    if (bad) {
+      this._pending = true;                 // hold the edit until a valid URL is entered
+      this.setState({ syncError: bad });
+      if (!quiet) this.toast(bad, 'warn');
+      return;
+    }
+    if (this._inflight) { clearTimeout(this._save); this._save = setTimeout(() => { this._save = null; this.push(true); }, 800); return; }
+    this._inflight = true;
+    this.setState({ syncing: 'push' });
+    try {
+      const snap = this.snapshot();
+      const months = snap.months || {};
+      const meta = Object.assign({}, snap);
+      delete meta.months; delete meta.roster;
+      const sentAt = Date.now();
+      const rows = [{ id: 'meta', data: meta, updated_at: new Date().toISOString() }]
+        .concat(Object.keys(months).map(m => ({ id: 'm:' + m, data: months[m], updated_at: new Date().toISOString() })));
+      const res = await this.rest('roster', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify(rows)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 140));
+      this._fails = 0;
+      this._pending = false;
+      this._lastPush = Date.now();
+      this._synced = this._synced || {};
+      Object.keys(months).forEach(m => { this._synced[m] = sentAt; });   // confirmed: remote now holds this version
+      this.setState({ lastSync: new Date().toISOString(), syncError: '', sheetModal: quiet ? this.state.sheetModal : false });
+      if (!quiet) this.toast('บันทึกข้อมูลทั้งหมดลงฐานข้อมูลแล้ว');
+    } catch (e) {
+      const msg = e && e.name === 'AbortError'
+        ? 'บันทึกไม่สำเร็จ — ฐานข้อมูลไม่ตอบกลับใน 20 วินาที'
+        : 'บันทึกไม่สำเร็จ — ' + (e.message || '');
+      this._pending = true;                 // keep the edit — retry when the sheet answers again
+      this.fail(msg);
+      if (!quiet) this.toast(msg + ' — เก็บข้อมูลล่าสุดไว้ในเครื่องแล้ว จะบันทึกให้เมื่อเชื่อมต่อได้', 'warn');
+    } finally { this._inflight = false; }
+    this.setState({ syncing: '' });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const isHead = s.role === 'HEAD';
+    const days = this.daysIn(s.month);
+    const [yy, mm] = s.month.split('-').map(Number);
+    const monthLabel = this.thMonths[mm - 1] + ' ' + (yy + 543);
+    const minN = this.min();
+    const target = (s.targets || {})[s.month] ?? s.target;
+    const weekendOn = this.props.showWeekendTint !== false;
+
+    const dayList = [];
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(yy, mm - 1, d);
+      const wk = dt.getDay() === 0 || dt.getDay() === 6;
+      dayList.push({
+        day: d, dow: this.thDows[dt.getDay()], weekend: wk,
+        headStyle: {
+          width: this.cw() + 'px', flex: 'none', padding: '6px 0 5px', textAlign: 'center',
+          borderRight: '1px solid color-mix(in srgb, var(--color-text) 9%, transparent)',
+          background: wk && weekendOn ? 'var(--alert-bg)' : 'transparent'
+        }
+      });
+    }
+
+    const stats = {};
+    for (let d = 1; d <= days; d++) {
+      let D = 0, N = 0;
+      s.nurses.forEach(n => { const c = this.cellFor(n.id, d).shift; if (c === 'D' || c === 'DN') D++; if (c === 'N' || c === 'DN') N++; });
+      stats[d] = { D, N };
+    }
+    let shortfall = 0, empties = 0;
+    for (let d = 1; d <= days; d++) if (stats[d].D < minN || stats[d].N < minN) shortfall++;
+
+    const rows = s.nurses.map(n => {
+      let sumSick = 0, sumTrain = 0, sumD = 0, sumN = 0, sumOff = 0, sumVa = 0;
+      const cells = [];
+      for (let d = 1; d <= days; d++) {
+        const c = this.cellFor(n.id, d);
+        const code = c.shift;
+        if (code === 'D') sumD++; else if (code === 'N') sumN++; else if (code === 'DN') { sumD++; sumN++; }
+        else if (code === 'SICK') sumSick++; else if (code === 'TRAIN') sumTrain++;
+        else if (code === 'OFF' || code === 'REQ_OFF' || code === 'ยก') sumOff++; else if (code === 'VA') sumVa++;
+        else empties++;
+        const info = this.shifts[code];
+        cells.push({
+          nurseId: n.id, day: d, code: info ? info.code : '',
+          title: n.name + ' · วันที่ ' + d + ' · ' + (c.note || (info ? info.label : 'ยังไม่ลงเวร')),
+          style: this.cellStyle(code, c.status, dayList[d - 1].weekend && weekendOn, n.id === s.currentNurseId),
+          dotStyle: (c.status === 'PENDING' || (c.status === 'APPROVED' && c.requestId))
+            ? { position: 'absolute', top: '2px', right: '2px', width: '5px', height: '5px',
+                background: c.status === 'PENDING' ? 'var(--alert)' : 'var(--ok)' }
+            : { display: 'none' }
+        });
+      }
+      let quick = 0;
+      for (let d = 1; d <= days; d++) {
+        if (this.cellFor(n.id, d).shift === 'DN') quick++;
+      }
+      const extras = (s.extraHours || []).filter(x => x.nurseId === n.id && String(x.date || '').slice(0, 7) === s.month);
+      const extraTotal = extras.reduce((a, x) => a + (Number(x.hours) || 0), 0);
+      const hours = (sumD + sumN) * 12 + (sumSick + sumTrain + sumVa) * 8 + extraTotal;
+      const ot = Math.max(0, hours - target);
+      const pct = Math.min(140, Math.round(hours / Math.max(1, target) * 100));
+      const isSelf = n.id === s.currentNurseId;
+      return {
+        id: n.id, name: n.name, position: n.position, cells: cells,
+        sumD, sumN, sumOff, sumVa, sumOffVa: sumOff + sumVa, hours,
+        extraLabel: extras.length ? (extraTotal >= 0 ? '+' : '−') + Math.abs(extraTotal) + ' ชม. (' + extras.length + ')' : 'เพิ่ม / ลด',
+        openExtra: () => this.setState({ extraModal: true, extraNurse: n.id, extraDate: s.month + '-01', extraHrs: '', extraNote: '', extraMode: 'plus' }),
+        quickTurn: quick > 0 ? quick + ' ครั้ง' : '—',
+        quickStyle: quick > 0
+          ? { display: 'inline-flex', padding: '2px 9px', background: 'var(--alert-bg)', color: 'var(--alert-ink)', border: '1px solid var(--alert)', fontFamily: 'var(--font-heading)', fontSize: '14px' }
+          : { color: 'var(--color-neutral-500)', fontSize: '13px' },
+        otLabel: ot > 0 ? '+' + ot + ' ชม.' : '—',
+        otStyle: ot > 0
+          ? { display: 'inline-flex', padding: '2px 9px', background: 'var(--alert)', color: '#fff', fontFamily: 'var(--font-heading)', fontSize: '13px' }
+          : { color: 'var(--color-neutral-500)', fontSize: '13px' },
+        barStyle: { position: 'absolute', inset: '0 auto 0 0', width: Math.min(100, pct) + '%', background: ot > 0 ? 'var(--alert)' : 'var(--color-accent-500)' },
+        markerStyle: { position: 'absolute', top: '-3px', bottom: '-3px', left: '100%', width: '1px', background: 'var(--color-text)' },
+        rowStyle: { display: 'flex', borderBottom: '1px solid color-mix(in srgb, var(--color-text) 9%, transparent)', background: isSelf ? 'color-mix(in srgb, var(--color-accent) 7%, transparent)' : 'transparent' },
+        nameStyle: {
+          width: '238px', flex: 'none', position: 'sticky', left: 0, zIndex: 3,
+          padding: '6px 11px', background: isSelf ? 'color-mix(in srgb, var(--shift-d-bd) 22%, #ffffff)' : '#ffffff',
+          borderRight: '1px solid var(--color-divider)', overflow: 'hidden'
+        },
+        selfTagStyle: isSelf
+          ? { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--color-accent-700)', border: '1px solid var(--color-accent-300)', padding: '0 4px' }
+          : { display: 'none' },
+        sumStyle: {
+          width: '188px', flex: 'none', display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap',
+          padding: '5px 10px', borderLeft: '1px solid var(--color-divider)'
+        },
+        vaTagStyle: sumVa > 0
+          ? { display: 'inline-flex', alignItems: 'center', fontSize: '11px', padding: '3px 8px', fontFamily: 'var(--font-heading)', background: 'var(--shift-va-bg)', color: 'var(--shift-va-ink)', border: '1px solid var(--shift-va-bd)' }
+          : { display: 'none' }
+      };
+    });
+
+    const dayStats = dayList.map(d => {
+      const st = stats[d.day];
+      const lowD = st.D < minN, lowN = st.N < minN;
+      const num = (low) => ({
+        fontFamily: 'var(--font-heading)', fontSize: '12.5px', lineHeight: 1.25,
+        color: low ? 'var(--alert-ink)' : 'var(--color-neutral-700)',
+        fontWeight: low ? 700 : 500,
+        textDecoration: low ? 'underline' : 'none'
+      });
+      return {
+        day: d.day, D: st.D, N: st.N,
+        style: {
+          width: this.cw() + 'px', flex: 'none', padding: '5px 0', textAlign: 'center',
+          borderRight: '1px solid color-mix(in srgb, var(--color-text) 9%, transparent)',
+          background: (lowD || lowN) ? 'var(--alert-bg)' : 'transparent'
+        },
+        dStyle: num(lowD), nStyle: num(lowN)
+      };
+    });
+
+    const brushes = ['D', 'N', 'DN', 'OFF', 'REQ_OFF', 'VA', 'SICK', 'TRAIN', 'CLEAR'].map(code => {
+      const info = this.shifts[code];
+      const on = s.brush === code;
+      return {
+        code: code === 'CLEAR' ? '∅' : info.code,
+        label: code === 'CLEAR' ? 'ล้าง' : info.short,
+        title: code === 'CLEAR' ? 'ลบเวรออกจากช่อง' : info.label,
+        pick: () => this.setState({ brush: code }),
+        style: (() => {
+          const hue = { D: 'var(--shift-d-solid)', N: 'var(--shift-n-solid)', DN: 'var(--brand-mid)', SICK: 'var(--alert)', TRAIN: 'var(--brand-deep)', OFF: 'var(--ok)', REQ_OFF: 'var(--alert)', VA: 'var(--brand)', CLEAR: 'var(--color-neutral-400)' }[code];
+          return {
+            display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 8px',
+            whiteSpace: 'nowrap', cursor: 'pointer', fontFamily: 'var(--font-body)',
+            borderTop: '1px solid ' + (on ? hue : 'var(--color-divider)'),
+            borderRight: '1px solid ' + (on ? hue : 'var(--color-divider)'),
+            borderBottom: '3px solid ' + hue,
+            borderLeft: '1px solid ' + (on ? hue : 'var(--color-divider)'),
+            background: on ? 'color-mix(in srgb, ' + hue + ' 18%, #ffffff)' : '#ffffff',
+            color: 'var(--color-text)', opacity: isHead ? 1 : 0.4
+          };
+        })()
+      };
+    });
+
+    const legend = ['D', 'N', 'DN', 'OFF', 'REQ_OFF', 'VA', 'SICK', 'TRAIN', 'ยก'].map(code => ({
+      code: this.shifts[code].code, label: this.shifts[code].label, chipStyle: this.chip(code)
+    }));
+
+    const monthReqs = s.requests.filter(r => r.month === s.month);
+    // a swap request is visible to BOTH parties, not just the proposer
+    const visible = isHead ? monthReqs : monthReqs.filter(r =>
+      r.nurseId === s.currentNurseId || (r.swap && r.swap.b === s.currentNurseId));
+    const pendingCount = visible.filter(r => r.status === 'PENDING').length;
+
+    const statusStyles = {
+      PENDING: { display: 'inline-flex', padding: '3px 9px', fontSize: '11px', background: 'var(--shift-req-bg)', border: '1px dashed var(--alert)', color: 'var(--shift-req-ink)', whiteSpace: 'nowrap' },
+      APPROVED: { display: 'inline-flex', padding: '3px 9px', fontSize: '11px', background: 'var(--ok)', color: '#fff', whiteSpace: 'nowrap' },
+      REJECTED: { display: 'inline-flex', padding: '3px 9px', fontSize: '11px', background: 'var(--color-neutral-300)', color: 'var(--color-neutral-900)', whiteSpace: 'nowrap' }
+    };
+    const statusLabels = { PENDING: 'รออนุมัติ', APPROVED: 'อนุมัติแล้ว', REJECTED: 'ไม่อนุมัติ' };
+    const btn = (show) => show ? { height: '32px', fontSize: '12.5px' } : { display: 'none' };
+
+    const requestCards = visible.map(r => {
+      const nurse = s.nurses.find(n => n.id === r.nurseId);
+      const pending = r.status === 'PENDING';
+      return {
+        id: r.id, date: r.date, monthShort: this.thMonths[mm - 1],
+        nurseName: nurse ? nurse.name : r.nurseId,
+        shiftLabel: this.shifts[r.shift] ? this.shifts[r.shift].label : r.shift,
+        submittedAt: r.submittedAt,
+        statusLabel: statusLabels[r.status], statusStyle: statusStyles[r.status],
+        dateStyle: Object.assign({
+          width: '58px', flex: 'none', padding: '7px 0', textAlign: 'center'
+        }, this.chip(r.shift), { height: 'auto', minWidth: 0, display: 'block' }),
+        plainStyle: r.swap ? { display: 'none' } : { fontSize: '12.5px', color: 'var(--color-neutral-800)', marginTop: '2px' },
+        swapStyle: r.swap ? { fontSize: '12.5px', color: 'var(--shift-req-ink)', fontWeight: 600, marginTop: '2px', textWrap: 'pretty' } : { display: 'none' },
+        swapLine: !r.swap ? ''
+          : r.swap.kind === 'GIVE'
+            ? 'ยกเวร · ' + r.swap.nameA + ' → ' + r.swap.nameB + ' วันที่ ' + r.swap.da + ' (' + r.swap.ca + ')'
+            : 'แลกเวร · ' + r.swap.nameA + ' วันที่ ' + r.swap.da + ' (' + (r.swap.ca || 'ว่าง') + ')  ↔  ' + r.swap.nameB + ' วันที่ ' + r.swap.db + ' (' + (r.swap.cb || 'ว่าง') + ')',
+        warnText: r.swap && r.warn ? '⚠ ' + r.warn : '',
+        warnStyle: r.swap && r.warn
+          ? { fontSize: '11.5px', color: 'var(--alert-ink)', background: 'var(--alert-bg)', border: '1px solid var(--alert)', padding: '5px 8px', marginTop: '6px', textWrap: 'pretty' }
+          : { display: 'none' },
+        approve: () => this.decide(r, true), reject: () => this.decide(r, false), cancel: () => this.cancel(r),
+        approveStyle: btn(isHead && pending), rejectStyle: btn(isHead && pending),
+        cancelStyle: btn(pending && !isHead && (r.nurseId === s.currentNurseId || (r.swap && r.swap.b === s.currentNurseId))),
+        lockedStyle: pending ? { display: 'none' } : { fontSize: '11.5px', color: 'var(--color-neutral-600)' }
+      };
+    });
+
+    const currentNurse = s.nurses.find(n => n.id === s.currentNurseId);
+    const totalD = Object.values(stats).reduce((a, v) => a + v.D, 0);
+    const totalN = Object.values(stats).reduce((a, v) => a + v.N, 0);
+
+    return {
+      ward: this.props.wardName ?? 'Ward 5',
+      hospital: this.props.hospitalName ?? 'โรงพยาบาลวิชัยเวชอินเตอร์เนชั่นแนล สมุทรสาคร',
+      minPerShift: minN, monthLabel, selectedMonth: s.month,
+      monthCount: (() => { const n = Object.keys(this.allMonths(s)).length; return n > 1 ? 'เก็บไว้ ' + n + ' เดือน' : ''; })(),
+      monthCountStyle: Object.keys(this.allMonths(s)).length > 1
+        ? { fontSize: '11.5px', color: 'var(--color-neutral-600)', whiteSpace: 'nowrap', alignSelf: 'center' }
+        : { display: 'none' },
+      currentNurseId: s.currentNurseId, currentNurseName: currentNurse ? currentNurse.name : '',
+      nurseOptions: s.nurses, nurseCount: s.nurses.length,
+      isHead, isNurse: !isHead,
+      tabMatrix: s.tab === 'matrix', tabRequests: s.tab === 'requests', tabAnalytics: s.tab === 'analytics',
+      tabStyleMatrix: this.tabStyle('matrix'), tabStyleRequests: this.tabStyle('requests'), tabStyleAnalytics: this.tabStyle('analytics'),
+      pendingCount, pendingBadgeStyle: pendingCount > 0
+        ? { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '18px', height: '18px', padding: '0 4px', background: 'var(--alert)', color: '#fff', fontSize: '11px', fontWeight: 600 }
+        : { display: 'none' },
+      days: dayList, rows, dayStats, brushes, legend,
+      brushLabel: isHead ? 'เลือกเวรแล้วลากคลุมช่องในตาราง' : 'มุมมองพยาบาลเวร — ดูได้ ยื่นคำขอได้',
+      hint: isHead
+        ? 'กดค้างแล้วลากผ่านหลายช่องเพื่อลงเวรรวดเดียว · ใช้ ∅ เพื่อล้างช่อง · ช่องเส้นประคือคำขอที่ยังรออนุมัติ'
+        : 'แตะช่องวันที่ในแถวชื่อของคุณเพื่อยื่นคำขอ · แถวของคุณถูกเน้นด้วยพื้นสีอ่อน',
+      coverage: [
+        { label: 'เวรเช้ารวม', value: totalD, note: 'ช่องเวร D ทั้งเดือน', tone: 'var(--shift-d-ink)' },
+        { label: 'เวรดึกรวม', value: totalN, note: 'ช่องเวร N ทั้งเดือน', tone: 'var(--shift-n-solid)' },
+        { label: 'วันกำลังคนไม่ครบ', value: shortfall, note: shortfall ? 'ดูแถวกำลังคนต่อวัน' : 'ครบทุกวัน', tone: shortfall ? 'var(--alert)' : 'var(--ok)' }
+      ],
+      shortfallLabel: shortfall ? shortfall + ' วันไม่ครบ' : 'กำลังคนครบทุกวัน',
+      shortfallDays: shortfall, emptyCells: empties,
+      headNameStyle: { width: '238px', flex: 'none', position: 'sticky', left: 0, zIndex: 4, padding: '9px 11px', background: '#ffffff', borderRight: '1px solid var(--color-divider)', fontFamily: 'var(--font-heading)', fontSize: '11px', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--color-neutral-600)', display: 'flex', alignItems: 'flex-end' },
+      headSumStyle: { width: '188px', flex: 'none', padding: '9px 10px', borderLeft: '1px solid var(--color-divider)', fontFamily: 'var(--font-heading)', fontSize: '11px', letterSpacing: '.1em', color: 'var(--color-neutral-600)', display: 'flex', alignItems: 'flex-end' },
+      footNameStyle: { width: '238px', flex: 'none', position: 'sticky', left: 0, zIndex: 3, padding: '8px 11px', background: '#ffffff', borderRight: '1px solid var(--color-divider)' },
+      footSumStyle: { width: '188px', flex: 'none', padding: '8px 10px', borderLeft: '1px solid var(--color-divider)', fontFamily: 'var(--font-heading)', fontSize: '13px', color: shortfall ? 'var(--alert)' : 'var(--ok)' },
+      requestCards, hasRequests: requestCards.length > 0, noRequests: requestCards.length === 0,
+      requestSubtitle: isHead ? 'พิจารณาคำขอของทีม — อนุมัติแล้วระบบจะลงช่องในตารางให้ทันที' : 'คำขอของคุณและสถานะการพิจารณา',
+      newRequestStyle: { height: '36px', display: (isHead || s.lockedMonths[s.month]) ? 'none' : 'inline-flex' },
+      targetHours: target,
+      sheetStatusLabel: s.sheetUrl ? (s.autoSync ? 'บันทึกอัตโนมัติ' : 'เชื่อมต่อแล้ว') : 'ยังไม่เชื่อมต่อ',
+      sheetStatusStyle: s.sheetUrl
+        ? { display: 'inline-flex', padding: '3px 9px', fontSize: '11px', background: 'var(--ok)', color: '#fff' }
+        : { display: 'inline-flex', padding: '3px 9px', fontSize: '11px', border: '1px dashed var(--color-divider)', color: 'var(--color-neutral-700)' },
+      supaKey: s.supaKey,
+      liveErrorText: s.liveError ? s.liveError + ' — เปิดใน Supabase: SQL Editor แล้วรัน  alter publication supabase_realtime add table roster;  (ระหว่างนี้ระบบจะดึงข้อมูลให้ทุก 1 นาที)' : '',
+      liveErrorStyle: s.liveError
+        ? { fontSize: '11.5px', color: 'var(--alert-ink)', background: 'var(--alert-bg)', border: '1px solid var(--alert)', padding: '8px 10px', textWrap: 'pretty' }
+        : { display: 'none' },
+      onSupaKey: (e) => { this._fails = 0; this.setState({ supaKey: e.target.value, syncError: '' }); },
+      importStyle: isHead ? { height: '36px', whiteSpace: 'nowrap' } : { display: 'none' },
+      importSheets: this.importFromSheets,
+      sheetUrl: s.sheetUrl, pullLabel: s.syncing === 'pull' ? 'กำลังดึง…' : 'ดึงจากฐานข้อมูล', pushLabel: s.syncing === 'push' ? 'กำลังส่ง…' : 'บันทึกลงฐานข้อมูล',
+      bulkInput: s.bulkInput,
+      bulkPosition: s.bulkPosition,
+      onBulkPosition: (e) => this.setState({ bulkPosition: e.target.value }),
+      nurseRows: s.nurses.map((n, i) => ({
+        index: i + 1, name: n.name, position: n.position,
+        setPosition: (e) => {
+          const position = e.target.value;
+          this.setState(p => ({ nurses: p.nurses.map(x => x.id === n.id ? Object.assign({}, x, { position }) : x) }));
+        },
+        remove: () => {
+          if (s.nurses.length <= 1) { this.toast('ต้องมีพยาบาลอย่างน้อย 1 คน', 'warn'); return; }
+          this.setState(p => ({ nurses: p.nurses.filter(x => x.id !== n.id), currentNurseId: p.currentNurseId === n.id ? p.nurses.filter(x => x.id !== n.id)[0].id : p.currentNurseId }));
+          this.toast('ลบ ' + n.name + ' แล้ว');
+        }
+      })),
+      formType: s.formType, formDay: String(s.formDay),
+      toastOpen: !!s.toast, toastMsg: s.toast ? s.toast.msg : '',
+      toastStyle: {
+        position: 'fixed', top: '18px', right: '18px', zIndex: 80, maxWidth: '340px',
+        padding: '11px 15px', fontSize: '13px',
+        background: s.toast && s.toast.type === 'warn' ? 'var(--alert-bg)' : 'var(--ok)',
+        color: s.toast && s.toast.type === 'warn' ? 'var(--alert)' : '#fff',
+        border: '1px solid ' + (s.toast && s.toast.type === 'warn' ? 'var(--alert)' : 'var(--ok)'),
+        boxShadow: 'var(--shadow-md)'
+      },
+      requestModal: s.requestModal, nurseModal: s.nurseModal, sheetModal: s.sheetModal,
+
+      extraModal: s.extraModal,
+      extraDate: s.extraDate,
+      extraHrs: s.extraHrs,
+      extraNote: s.extraNote,
+      extraMode: s.extraMode,
+      setExtraPlus: () => this.setState({ extraMode: 'plus' }),
+      setExtraMinus: () => this.setState({ extraMode: 'minus' }),
+      extraPlusStyle: { height: '34px', fontSize: '12.5px', whiteSpace: 'nowrap', background: s.extraMode !== 'minus' ? 'var(--ok)' : 'transparent', color: s.extraMode !== 'minus' ? '#fff' : 'var(--color-text)', border: '1px solid ' + (s.extraMode !== 'minus' ? 'var(--ok)' : 'var(--color-divider)') },
+      extraMinusStyle: { height: '34px', fontSize: '12.5px', whiteSpace: 'nowrap', background: s.extraMode === 'minus' ? 'var(--alert)' : 'transparent', color: s.extraMode === 'minus' ? '#fff' : 'var(--color-text)', border: '1px solid ' + (s.extraMode === 'minus' ? 'var(--alert)' : 'var(--color-divider)') },
+      extraNurseName: (s.nurses.find(n => n.id === s.extraNurse) || {}).name || '',
+      onExtraDate: (e) => this.setState({ extraDate: e.target.value }),
+      onExtraHrs: (e) => this.setState({ extraHrs: e.target.value }),
+      onExtraNote: (e) => this.setState({ extraNote: e.target.value }),
+      closeExtra: () => this.setState({ extraModal: false }),
+      saveExtra: () => {
+        const mag = Math.abs(Number(s.extraHrs));
+        const hrs = s.extraMode === 'minus' ? -mag : mag;
+        if (!s.extraDate || !mag) { this.toast('กรุณาระบุวันที่และจำนวนชั่วโมงให้ถูกต้อง', 'warn'); return; }
+        const row = { id: 'X' + Date.now(), nurseId: s.extraNurse, date: s.extraDate, hours: hrs, note: s.extraNote.trim() };
+        this.setState({ extraHours: s.extraHours.concat([row]), extraHrs: '', extraNote: '' });
+        this.toast((hrs < 0 ? 'ลด ' + mag : 'เพิ่ม ' + mag) + ' ชม. วันที่ ' + new Date(s.extraDate).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' แล้ว');
+      },
+      extraList: s.extraHours
+        .filter(x => x.nurseId === s.extraNurse)
+        .sort((a, b) => a.date < b.date ? -1 : 1)
+        .map(x => ({
+          id: x.id, hours: (x.hours > 0 ? '+' : '−') + Math.abs(x.hours) + ' ชม.', note: x.note || '—',
+          hoursStyle: { fontFamily: 'var(--font-heading)', fontSize: '15px', width: '74px', flex: 'none', color: x.hours < 0 ? 'var(--alert-ink)' : 'var(--ok)' },
+          dateLabel: new Date(x.date).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }),
+          remove: () => this.setState(p => ({ extraHours: p.extraHours.filter(y => y.id !== x.id) }))
+        })),
+      extraEmptyStyle: s.extraHours.filter(x => x.nurseId === s.extraNurse).length
+        ? { display: 'none' }
+        : { fontSize: '12px', color: 'var(--color-neutral-600)', padding: '10px 0' },
+      toggleLock: () => {
+        const on = !s.lockedMonths[s.month];
+        this.setState(p => ({ lockedMonths: Object.assign({}, p.lockedMonths, { [p.month]: on }) }));
+        this.toast(on
+          ? 'ล็อกตาราง ' + monthLabel + ' แล้ว — แก้ไขและยื่นคำขอไม่ได้ ยกเว้นการแลกเวรหรือยกเวรที่หัวหน้าอนุมัติ'
+          : 'ปลดล็อกตาราง ' + monthLabel + ' แล้ว', on ? '' : 'warn');
+      },
+      lockBtnLabel: s.lockedMonths[s.month] ? '🔓 ปลดล็อกตารางเดือนนี้' : '🔒 ล็อกตารางเดือนนี้',
+      lockBtnStyle: {
+        height: '32px', fontSize: '12.5px', whiteSpace: 'nowrap',
+        display: isHead ? 'inline-flex' : 'none',
+        background: s.lockedMonths[s.month] ? 'var(--alert)' : 'transparent',
+        color: s.lockedMonths[s.month] ? '#fff' : 'var(--color-text)',
+        border: '1px solid ' + (s.lockedMonths[s.month] ? 'var(--alert)' : 'var(--color-divider)'),
+        fontWeight: 600
+      },
+      lockBanner: 'ตารางเดือนนี้ถูกล็อกโดยหัวหน้าวอร์ด — แก้ไขและยื่นคำขอใหม่ไม่ได้ การแลกเวรหรือยกเวรที่ได้รับอนุมัติยังมีผล',
+      lockBannerStyle: s.lockedMonths[s.month]
+        ? { display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 13px', fontSize: '12.5px', fontWeight: 600, background: 'var(--alert-bg)', color: 'var(--alert-ink)', border: '1px solid var(--alert)' }
+        : { display: 'none' },
+      clearAllLabel: s.confirmClear ? 'กดอีกครั้งเพื่อยืนยันล้างทั้งเดือน' : 'ล้างตารางทั้งเดือน',
+      clearAllStyle: {
+        height: '32px', fontSize: '12.5px', whiteSpace: 'nowrap',
+        display: isHead ? 'inline-flex' : 'none',
+        color: s.confirmClear ? '#fff' : 'var(--alert)',
+        background: s.confirmClear ? 'var(--alert)' : 'transparent',
+        borderColor: 'var(--alert)'
+      },
+      clearAll: () => {
+        if (this.isLocked()) { this.toast('ปลดล็อกตารางก่อนจึงจะล้างได้', 'warn'); return; }
+        const waiting = s.requests.filter(r => r.month === s.month && r.status === 'PENDING').length;
+        if (waiting) { this.toast('ยังมีคำขอรออนุมัติ ' + waiting + ' รายการ — พิจารณาคำขอให้ครบก่อนล้างตาราง', 'warn'); return; }
+        if (!s.confirmClear) {
+          this.setState({ confirmClear: true });
+          clearTimeout(this._c);
+          this._c = setTimeout(() => this.setState({ confirmClear: false }), 5000);
+          this.toast('ล้างตารางทั้งเดือนของพยาบาลทุกคน — กดปุ่มอีกครั้งเพื่อยืนยัน', 'warn');
+          return;
+        }
+        clearTimeout(this._c);
+        const roster = {};
+        s.nurses.forEach(n => {
+          roster[n.id] = {};
+          for (let d = 1; d <= days; d++) roster[n.id][d] = { shift: '', status: 'APPROVED', requestId: null };
+        });
+        this.setState({ roster, requests: s.requests.filter(r => r.month !== s.month), confirmClear: false });
+        this.toast('ล้างตารางเดือน ' + monthLabel + ' ทั้งหมดแล้ว');
+      },
+      goMatrix: () => this.setState({ tab: 'matrix' }),
+      goRequests: () => this.setState({ tab: 'requests' }),
+      goAnalytics: () => this.setState({ tab: 'analytics' }),
+      onRoleHead: () => {
+        if (s.headUnlocked) { this.setState({ role: 'HEAD' }); return; }
+        this.setState({ pwModal: true, pwInput: '', pwError: '' });
+      },
+      onRoleNurse: () => this.setState({ role: 'NURSE' }),
+      pwModal: s.pwModal, pwInput: s.pwInput, pwError: s.pwError,
+      pwErrorStyle: s.pwError ? { fontSize: '12px', color: 'var(--alert)' } : { display: 'none' },
+      onPwInput: (e) => this.setState({ pwInput: e.target.value, pwError: '' }),
+      onPwKey: (e) => { if (e.key === 'Enter') this.unlockHead(); },
+      closePw: () => this.setState({ pwModal: false, pwInput: '', pwError: '' }),
+      submitPw: () => this.unlockHead(),
+      lockHead: () => { this.setState({ role: 'NURSE', headUnlocked: false }); this.toast('ออกจากสิทธิ์หัวหน้าวอร์ดแล้ว'); },
+      lockHeadStyle: {
+        height: '36px', fontSize: '13px', display: isHead ? 'inline-flex' : 'none', whiteSpace: 'nowrap',
+        background: 'var(--alert)', color: '#ffffff', border: '1px solid var(--alert)', fontWeight: 600
+      },
+      onUserChange: (e) => this.setState({ currentNurseId: e.target.value }),
+      onMonthChange: (e) => {
+        const m = e.target.value || s.month;
+        if (m === s.month) return;
+        const days = this.daysIn(m);
+        const months = this.allMonths(s);
+        const nursesM = this.allNurses(s);
+        const nurses = nursesM[m] || s.nurses;          // a month never seen before inherits today's staff
+        const next = months[m];
+        const roster = next ? this.ensureRoster(nurses, days, next) : this.emptyRoster(nurses, days);
+        const cur = nurses.some(n => n.id === s.currentNurseId) ? s.currentNurseId : (nurses[0] || {}).id;
+        this.setState({ month: m, months, nursesM, nurses, roster, currentNurseId: cur });
+      },
+      onTargetChange: (e) => {
+        const v = Number(e.target.value) || 0;
+        this.setState(p => ({ targets: Object.assign({}, p.targets, { [p.month]: v }) }));
+      },
+      startPaint: (e) => {
+        if (e.currentTarget.setPointerCapture) { try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {} }
+        this.painting = true;
+        this.paint(e.currentTarget.dataset.n, Number(e.currentTarget.dataset.d));
+      },
+      overPaint: (e) => {
+        if (!this.painting || !isHead) return;
+        this.paint(e.currentTarget.dataset.n, Number(e.currentTarget.dataset.d));
+      },
+      endPaint: () => { this.painting = false; },
+      swapModal: s.swapModal, swapWith: s.swapWith,
+      swapMyDay: String(s.swapMyDay), swapTheirDay: String(s.swapTheirDay),
+      swapMyName: (s.nurses.find(n => n.id === s.currentNurseId) || {}).name || '',
+      openSwap: () => this.setState({ swapModal: true, swapWith: '', swapMyDay: 1, swapTheirDay: 1, swapKind: 'SWAP', swapPart: 'ALL' }),
+      partRowStyle: (s.swapKind === 'GIVE' && this.cellFor(s.currentNurseId, Number(s.swapMyDay)).shift === 'DN')
+        ? { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' } : { display: 'none' },
+      setPartAll: () => this.setState({ swapPart: 'ALL' }),
+      setPartD: () => this.setState({ swapPart: 'D' }),
+      setPartN: () => this.setState({ swapPart: 'N' }),
+      partAllStyle: this.partStyle(s.swapPart === 'ALL'),
+      partDStyle: this.partStyle(s.swapPart === 'D'),
+      partNStyle: this.partStyle(s.swapPart === 'N'),
+      setKindSwap: () => this.setState({ swapKind: 'SWAP' }),
+      setKindGive: () => this.setState({ swapKind: 'GIVE' }),
+      kindSwapStyle: { height: '34px', fontSize: '12.5px', whiteSpace: 'nowrap', background: s.swapKind !== 'GIVE' ? 'var(--brand-mid)' : 'transparent', color: s.swapKind !== 'GIVE' ? '#fff' : 'var(--color-text)', border: '1px solid ' + (s.swapKind !== 'GIVE' ? 'var(--brand-mid)' : 'var(--color-divider)') },
+      kindGiveStyle: { height: '34px', fontSize: '12.5px', whiteSpace: 'nowrap', background: s.swapKind === 'GIVE' ? 'var(--shift-d-solid)' : 'transparent', color: s.swapKind === 'GIVE' ? '#fff' : 'var(--color-text)', border: '1px solid ' + (s.swapKind === 'GIVE' ? 'var(--shift-d-solid)' : 'var(--color-divider)') },
+      theirDayStyle: s.swapKind === 'GIVE' ? { display: 'none' } : { display: 'flex', flexDirection: 'column', gap: '5px', gridColumn: '2' },
+      myDayLabel: s.swapKind === 'GIVE' ? 'เวรที่จะยกให้ — ' + ((s.nurses.find(n => n.id === s.currentNurseId) || {}).name || '') : 'เวรของฉัน — ' + ((s.nurses.find(n => n.id === s.currentNurseId) || {}).name || ''),
+      withLabel: s.swapKind === 'GIVE' ? 'ยกให้' : 'แลกกับ',
+      closeSwap: () => this.setState({ swapModal: false }),
+      onSwapWith: (e) => this.setState({ swapWith: e.target.value }),
+      onSwapMyDay: (e) => this.setState({ swapMyDay: Number(e.target.value), swapPart: 'ALL' }),
+      onSwapTheirDay: (e) => this.setState({ swapTheirDay: Number(e.target.value) }),
+      doSwap: this.doSwap,
+      swapActionLabel: s.swapKind === 'GIVE'
+        ? (isHead ? 'ยกเวรให้ทันที' : 'ส่งคำขอยกเวร')
+        : (isHead ? 'สลับเวรทั้งสองช่อง' : 'ส่งคำขอแลกเวร'),
+      swapHint: isHead ? '' : 'คำขอจะถูกส่งให้หัวหน้าวอร์ดอนุมัติ ทั้งสองช่องจะขึ้นสถานะรออนุมัติจนกว่าจะพิจารณา',
+      swapHintStyle: isHead ? { display: 'none' } : { fontSize: '11.5px', color: 'var(--color-neutral-600)', textWrap: 'pretty' },
+      swapOthers: s.nurses.filter(n => n.id !== s.currentNurseId).map(n => ({ id: n.id, name: n.name })),
+      swapDays: dayList.map(d => ({
+        day: d.day, past: this.pastDay(d.day),
+        label: 'วันที่ ' + d.day + ' (' + d.dow + ')' + (this.pastDay(d.day) ? ' — ผ่านไปแล้ว' : '')
+      })),
+      swapPreview: (() => {
+        if (!s.swapWith) return '';
+        const lbl = (c) => c ? (this.shifts[c] ? this.shifts[c].short : c) : 'ว่าง';
+        const ca = this.cellFor(s.currentNurseId, Number(s.swapMyDay)).shift;
+        const past = [...new Set([Number(s.swapMyDay)].concat(s.swapKind === 'GIVE' ? [] : [Number(s.swapTheirDay)]))].filter(d => this.pastDay(d));
+        if (past.length) return '⚠ วันที่ ' + past.join(', ') + ' ผ่านไปแล้ว — ทำรายการย้อนหลังไม่ได้';
+        const bDay = s.swapKind === 'GIVE' ? Number(s.swapMyDay) : Number(s.swapTheirDay);
+        if (this.cellFor(s.currentNurseId, Number(s.swapMyDay)).status === 'PENDING' || this.cellFor(s.swapWith, bDay).status === 'PENDING')
+          return '⚠ ช่องนี้มีคำขอรออนุมัติอยู่ — พิจารณาหรือยกเลิกคำขอเดิมก่อน';
+        if (s.swapKind === 'GIVE') {
+          const theirs = this.cellFor(s.swapWith, Number(s.swapMyDay)).shift;
+          if (!ca) return '⚠ วันที่ ' + s.swapMyDay + ' คุณยังไม่มีเวร — ไม่มีเวรให้ยก';
+          const pp = this.givePortion(ca, s.swapPart);
+          const merged = this.mergeShift(pp.g, theirs);
+          if (merged) return 'วันที่ ' + s.swapMyDay + ' · ยก' + lbl(pp.g) + ' · ของฉัน ' + lbl(ca) + ' → ' + (pp.left === 'ยก' ? 'ว่าง' : lbl(pp.left)) + '  ·  ของเพื่อน ' + lbl(theirs) + ' → ' + lbl(merged);
+          if (!merged) return ['D', 'N', 'DN'].indexOf(ca) === -1
+            ? '⚠ ยกได้เฉพาะเวรเช้า ดึก หรือเช้า+ดึก เท่านั้น'
+            : theirs === ca
+              ? '⚠ ยกไม่ได้ — เพื่อนลง' + lbl(ca) + 'วันเดียวกันอยู่แล้ว'
+              : '⚠ ยกไม่ได้ — ' + lbl(ca) + ' รวมกับ ' + lbl(theirs) + ' ไม่ได้';
+          return 'วันที่ ' + s.swapMyDay + ' · ของฉัน ' + lbl(ca) + ' → ว่าง  ·  ของเพื่อน ' + lbl(theirs) + ' → ' + lbl(merged);
+        }
+        const cb = this.cellFor(s.swapWith, Number(s.swapTheirDay)).shift;
+        if (ca && ca === cb) return '⚠ แลกไม่ได้ — ทั้งสองวันเป็น' + lbl(ca) + 'เหมือนกัน';
+        return 'ของฉัน ' + lbl(ca) + ' → ' + lbl(cb) + '  ·  ของเพื่อน ' + lbl(cb) + ' → ' + lbl(ca);
+      })(),
+      swapPreviewStyle: (() => {
+        if (!s.swapWith) return { display: 'none' };
+        const ca = this.cellFor(s.currentNurseId, Number(s.swapMyDay)).shift;
+        const past = [Number(s.swapMyDay)].concat(s.swapKind === 'GIVE' ? [] : [Number(s.swapTheirDay)]).some(d => this.pastDay(d));
+        const bDay = s.swapKind === 'GIVE' ? Number(s.swapMyDay) : Number(s.swapTheirDay);
+        const busy = this.cellFor(s.currentNurseId, Number(s.swapMyDay)).status === 'PENDING' || this.cellFor(s.swapWith, bDay).status === 'PENDING';
+        const bad = past || busy || (s.swapKind === 'GIVE'
+          ? !this.mergeShift(this.givePortion(ca, s.swapPart).g, this.cellFor(s.swapWith, Number(s.swapMyDay)).shift)
+          : (!!ca && ca === this.cellFor(s.swapWith, Number(s.swapTheirDay)).shift));
+        return {
+          fontSize: '12.5px', padding: '9px 11px', textWrap: 'pretty',
+          background: bad ? 'var(--alert-bg)' : 'var(--color-surface)',
+          color: bad ? 'var(--alert-ink)' : 'var(--color-text)',
+          fontWeight: bad ? 600 : 400,
+          border: '1px solid ' + (bad ? 'var(--alert)' : 'var(--color-divider)')
+        };
+      })(),
+      swapLog: s.swapLog.filter(x => x.month === s.month).slice().reverse().map(x => ({
+        id: x.id,
+        line: x.kind === 'GIVE'
+          ? 'ยกเวร · ' + x.nameA + ' → ' + x.nameB + ' วันที่ ' + x.dayA + ' (' + x.shiftA + ')'
+          : 'แลกเวร · ' + x.nameA + ' วันที่ ' + x.dayA + ' (' + x.shiftA + ')  ↔  ' + x.nameB + ' วันที่ ' + x.dayB + ' (' + x.shiftB + ')',
+        meta: x.at + ' · โดย ' + x.by,
+        removeStyle: isHead ? { fontSize: '12px', padding: '2px 8px', color: 'var(--alert)', whiteSpace: 'nowrap' } : { display: 'none' },
+        remove: () => this.setState(p => ({ swapLog: p.swapLog.filter(y => y.id !== x.id) }))
+      })),
+      swapLogEmptyStyle: s.swapLog.filter(x => x.month === s.month).length
+        ? { display: 'none' }
+        : { fontSize: '12px', color: 'var(--color-neutral-600)' },
+      openRequest: () => this.setState({ requestModal: true }),
+      closeRequest: () => this.setState({ requestModal: false }),
+      onFormType: (e) => this.setState({ formType: e.target.value }),
+      onFormDay: (e) => this.setState({ formDay: Number(e.target.value) }),
+      submitRequest: this.submit,
+      openNurses: () => this.setState({ nurseModal: true }),
+      closeNurses: () => this.setState({ nurseModal: false }),
+      onBulkInput: (e) => this.setState({ bulkInput: e.target.value }),
+      addNurses: () => {
+        const lines = s.bulkInput.split('\n').map(l => l.trim()).filter(Boolean);
+        if (!lines.length) { this.toast('ยังไม่มีรายชื่อในช่องกรอก', 'warn'); return; }
+        // ids must never collide with a deleted-then-reused index — derive from the highest suffix
+        const everyone = Object.keys(this.allNurses(s)).reduce((a, m) => a.concat(this.allNurses(s)[m] || []), s.nurses.slice());
+        let seq = everyone.reduce((m, x) => Math.max(m, parseInt(String(x.id).replace(/\D/g, ''), 10) || 0), 0);
+        const added = lines.map(line => {
+          const parts = line.split(/\s*[,|]\s*/);   // "ชื่อ, ตำแหน่ง"
+          const name = parts[0].trim();
+          const position = (parts[1] || s.bulkPosition || 'พยาบาลวิชาชีพ').trim();
+          return { id: 'N' + String(++seq).padStart(2, '0'), name, position };
+        });
+        const nurses = s.nurses.concat(added);
+        this.setState({ nurses, bulkInput: '', roster: this.ensureRoster(nurses, days) });
+        this.toast('เพิ่มรายชื่อ ' + added.length + ' คนแล้ว');
+      },
+      openSheets: () => this.setState({ sheetModal: true }),
+      closeSheets: () => this.setState({ sheetModal: false }),
+      onSheetUrl: (e) => {
+        this._fails = 0;
+        this.setState({ sheetUrl: e.target.value, syncError: '' });
+        try { localStorage.setItem('wardRoster.sheetUrl', e.target.value); } catch (err) {}
+      },
+      autoSync: s.autoSync,
+      toggleAutoSync: (e) => this.setState({ autoSync: e.target.checked }),
+      syncNow: () => { this._fails = 0; this.pull(false); },
+      openSheetsFromChip: () => {
+        if (this._pending && !this.badUrl()) { this._fails = 0; this.push(false); return; }
+        this.setState({ sheetModal: true });
+      },
+      retrySync: () => { this._fails = 0; this.pull(false); },
+      syncChipLabel: s.syncError
+        ? (this._pending ? 'ยังไม่ได้บันทึก — แตะเพื่อบันทึกใหม่' : 'ซิงค์ไม่สำเร็จ — แตะเพื่อแก้ไข')
+        : !s.sheetUrl
+        ? 'ยังไม่เชื่อมต่อฐานข้อมูล'
+        : (s.syncing === 'push' ? 'กำลังบันทึก…'
+          : (s.syncing === 'pull' ? 'กำลังดึงข้อมูล…'
+            : (!s.autoSync ? 'ปิดบันทึกอัตโนมัติ'
+              : (s.lastSync ? (s.live ? 'อัปเดตสด · ' : 'บันทึกแล้ว ') + new Date(s.lastSync).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) : 'รอบันทึกครั้งแรก')))),
+      syncChipStyle: (() => {
+        const busy = s.syncing === 'push' || s.syncing === 'pull';
+        const bad = !!s.syncError;
+        const ok = !bad && s.sheetUrl && s.autoSync && s.lastSync && !busy;
+        const tone = bad || !s.sheetUrl || !s.autoSync ? 'var(--alert)' : (busy ? 'var(--shift-d-solid)' : (ok ? 'var(--ok)' : 'var(--color-neutral-600)'));
+        return {
+          display: 'inline-flex', alignItems: 'center', gap: '6px', height: '36px', padding: '0 10px',
+          fontSize: '12px', whiteSpace: 'nowrap', cursor: 'pointer', fontFamily: 'var(--font-body)',
+          background: bad ? 'var(--alert-bg)' : (ok ? 'color-mix(in srgb, var(--ok) 12%, #fff)' : (busy ? 'var(--shift-d-bg)' : '#fff')),
+          color: bad ? 'var(--alert-ink)' : (ok ? '#166534' : (busy ? 'var(--shift-d-ink)' : (!s.sheetUrl || !s.autoSync ? 'var(--alert-ink)' : 'var(--color-neutral-800)'))),
+          fontWeight: bad ? 600 : 400,
+          border: '1px solid ' + tone
+        };
+      })(),
+      syncDotStyle: {
+        width: '7px', height: '7px', flex: 'none', borderRadius: '50%',
+        background: s.syncError || !s.sheetUrl || !s.autoSync ? 'var(--alert)' : (s.syncing ? 'var(--shift-d-solid)' : 'var(--ok)'),
+        animation: s.syncing ? 'syncPulse .9s ease-in-out infinite' : 'none'
+      },
+      lastSyncLabel: s.lastSync ? 'บันทึกล่าสุด ' + new Date(s.lastSync).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : 'ยังไม่เคยบันทึกขึ้น Sheets',
+      pullSheets: () => this.pull(false), pushSheets: () => this.push(false),
+      doPrint: () => {
+        const sheet = document.getElementById('rosterSheet');
+        if (!sheet) { window.print(); return; }
+        const w = sheet.scrollWidth;
+        const avail = 1045; // A4 landscape at 96dpi minus 8mm margins
+        const k = w > avail ? avail / w : 1;
+        sheet.style.zoom = k; // zoom affects layout, unlike transform
+        const done = () => {
+          sheet.style.zoom = '';
+          window.removeEventListener('afterprint', done);
+        };
+        window.addEventListener('afterprint', done);
+        setTimeout(() => { window.print(); setTimeout(done, 1200); }, 60);
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
